@@ -52,7 +52,7 @@
       -webkit-text-fill-color: transparent;
       font-weight: 800;
     }
-    header p { font-size: 1.5rem; color: var(--muted); margin-top: 4px; }
+    header p { font-size: 1.2rem; color: var(--muted); margin-top: 4px; }
     .score-box {
       display: flex;
       align-items: center;
@@ -68,12 +68,12 @@
       box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
     }
     .btn-test {
-      background: #0f172a;
+      background: #1e1b4b;
       color: #fff;
       border: none;
       padding: 8px 12px;
       border-radius: 10px;
-      font-size: 0.8rem;
+      font-size: 1.2rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -176,7 +176,7 @@
       font-weight: 700;
     }
     .main-text {
-      font-size: 1.35rem;
+      font-size: 1.2rem;
       font-weight: 700;
       line-height: 1.4;
       color: #ffffff;
@@ -316,7 +316,7 @@
       z-index: 51;
     }
     .modal-content h2 { font-size: 1.8rem; color: #fde047; margin-bottom: 10px; }
-    .modal-content p { font-size: 1.8rem; color: #e2e8f0; margin-bottom: 20px; line-height: 1.5; }
+    .modal-content p { font-size: 1.2rem; color: #e2e8f0; margin-bottom: 20px; line-height: 1.5; }
 
     /* Fireworks Canvas NẰM TRÊN màn mờ để hiển thị rõ ràng */
     #fireworksCanvas {
@@ -362,7 +362,7 @@
       </button>
       <button class="mode-btn" onclick="selectMode(2, this)">
         <strong>2. Nghe Việt → Dịch Anh (5s)</strong>
-        <span>Máy đọc tiếng Việt, bạn dịch &amp; nói trong 5 giây</span>
+        <span>Máy đọc tiếng Việt, bạn dịch &amp; nói trong 7 giây</span>
       </button>
       <button class="mode-btn" onclick="selectMode(3, this)">
         <strong>3. Máy hỏi → Bạn trả lời</strong>
@@ -414,10 +414,10 @@
         <div class="sub-text" id="subText">Chỉ nhấn lần đầu của từng bộ, sau đó Máy tự đọc câu tiếp theo</div>
       </div>
 
-      <!-- Đồng hồ đếm ngược 5 giây -->
+      <!-- Đồng hồ đếm ngược 7 giây -->
       <div class="timer-wrap" id="timerWrap">
-        <div class="timer-label">⏱ Thời gian suy nghĩ (5 giây)</div>
-        <div class="timer-num" id="timerNum">5.0s</div>
+        <div class="timer-label">⏱ Đồng hồ đếm ngược 7 giây</div>
+        <div class="timer-num" id="timerNum">7.0s</div>
         <div class="timer-bar-bg">
           <div class="timer-bar-fill" id="timerFill"></div>
         </div>
@@ -436,7 +436,7 @@
       </div>
 
       <p class="hint-note">
-        Quy tắc: Nút "Bắt đầu / Đọc câu" chỉ nhấn lần đầu của mỗi bộ. Khi trả lời đúng, Máy sẽ tự động đọc câu tiếp theo. Chỉ khi bạn trả lời sai (hoặc hết 5s) nút mới mở lại để bạn nghe lại câu đó.
+        Quy tắc: Nút "Bắt đầu / Đọc câu" chỉ nhấn lần đầu của mỗi bộ. Khi trả lời đúng, Máy sẽ tự động đọc câu tiếp theo. Chỉ khi bạn trả lời sai (hoặc hết 7s) nút mới mở lại để bạn nghe lại câu đó.
       </p>
     </div>
   </div>
@@ -456,7 +456,7 @@
       // 2. Mua sắm & Giá cả
       [
         { role: "Q", en: "How much is this shirt?", vi: "Cái áo sơ mi này giá bao nhiêu?" },
-        { role: "A", en: "It is twenty dollars.", vi: "Nó có giá hai mươi đô la." },
+        { role: "A", en: "It is thirty dollars.", vi: "Nó có giá ba mươi đô la." },
         { role: "Q", en: "Do you have a smaller size?", vi: "Bạn có cỡ nhỏ hơn không?" },
         { role: "A", en: "Yes, we have size medium.", vi: "Có, chúng tôi có cỡ vừa." },
         { role: "Q", en: "Can I pay by card?", vi: "Tôi có thể thanh toán bằng thẻ không?" },
@@ -640,7 +640,7 @@
       }
       if (!hasStartedSet) {
         btn.disabled = false;
-        btn.textContent = "🔊 BẮT ĐẦU / ĐỌC CÂU";
+        btn.textContent = "🔊 Bắt đầu / Đọc câu";
       } else if (lastAttemptWrong) {
         btn.disabled = false;
         btn.textContent = "🔁 Nghe lại câu này";
@@ -747,81 +747,36 @@
       return (hit / tWords.length) >= 0.75;
     }
 
-    let postSpeakTimerId = null;
-
-    function clearAllTimers() {
+    function resetTimerUI() {
       if (timerId) {
         clearInterval(timerId);
         timerId = null;
       }
-      if (postSpeakTimerId) {
-        clearInterval(postSpeakTimerId);
-        postSpeakTimerId = null;
-      }
-    }
-
-    function resetTimerUI() {
-      clearAllTimers();
-      const label = document.querySelector(".timer-label");
-      if (label) label.textContent = "⏱ Thời gian suy nghĩ (5 giây)";
-      document.getElementById("timerNum").textContent = "5.0s";
+      document.getElementById("timerNum").textContent = "7.0s";
       document.getElementById("timerFill").style.width = "100%";
     }
 
-    // Bước 1: Dành 5 giây cho người dùng suy nghĩ & bắt đầu nói sau khi Máy đọc xong
     function start5sTimer() {
       resetTimerUI();
       const num = document.getElementById("timerNum");
       const fill = document.getElementById("timerFill");
-      let left = 5000;
+      let left = 7000;
 
       timerId = setInterval(() => {
         left -= 100;
         if (left <= 0) {
-          clearAllTimers();
+          resetTimerUI();
           num.textContent = "0.0s";
           fill.style.width = "0%";
-          if (isListening && recognition) {
-            try { recognition.stop(); } catch (e) {}
-          }
+          if (isListening && recognition) recognition.stop();
           playBuzz();
           lastAttemptWrong = true;
           updatePlayBtnState();
-          showFeedback("err", "Hết 5 giây suy nghĩ! Nút \"Nghe lại câu này\" đã mở — bạn nhấn để nghe lại nhé.");
+          showFeedback("err", "Hết 7 giây! Nút \"Nghe lại câu này\" đã mở — bạn nhấn để nghe lại nhé.");
           return;
         }
         num.textContent = (left / 1000).toFixed(1) + "s";
-        fill.style.width = (left / 5000 * 100) + "%";
-      }, 100);
-    }
-
-    // Bước 2: Sau khi người dùng nói xong, chờ 3 giây rồi mới kết thúc / chấm câu
-    function start3sPostSpeakTimer(transcript) {
-      clearAllTimers();
-      if (isListening && recognition) {
-        try { recognition.stop(); } catch (e) {}
-      }
-      const label = document.querySelector(".timer-label");
-      const num = document.getElementById("timerNum");
-      const fill = document.getElementById("timerFill");
-      if (label) label.textContent = "⏳ Đang chờ 3 giây để kết thúc câu...";
-      showFeedback("info", `Đã nghe: "${transcript}". Chờ 3 giây để kết thúc câu...`);
-
-      let left = 3000;
-      num.textContent = "3.0s";
-      fill.style.width = "100%";
-
-      postSpeakTimerId = setInterval(() => {
-        left -= 100;
-        if (left <= 0) {
-          clearAllTimers();
-          num.textContent = "0.0s";
-          fill.style.width = "0%";
-          evaluateAnswer(transcript);
-          return;
-        }
-        num.textContent = (left / 1000).toFixed(1) + "s";
-        fill.style.width = (left / 3000 * 100) + "%";
+        fill.style.width = (left / 7000 * 100) + "%";
       }, 100);
     }
 
@@ -840,7 +795,7 @@
       recognition.onend = () => { isListening = false; };
       recognition.onresult = (e) => {
         const transcript = e.results[0][0].transcript;
-        start3sPostSpeakTimer(transcript);
+        evaluateAnswer(transcript);
       };
       recognition.onerror = () => { isListening = false; };
       try { recognition.start(); } catch (e) {}
@@ -926,7 +881,7 @@
         document.getElementById("subText").textContent = step.viHint;
       } else if (currentMode === 2) {
         document.getElementById("mainText").textContent = step.promptText;
-        document.getElementById("subText").textContent = "Dịch & đọc bằng tiếng Anh trong vòng 5 giây";
+        document.getElementById("subText").textContent = "Dịch & đọc bằng tiếng Anh trong vòng 7 giây";
       } else if (currentMode === 3) {
         document.getElementById("mainText").textContent = step.promptText;
         document.getElementById("subText").textContent = step.viHint;
@@ -949,7 +904,7 @@
       const step = getStepTarget();
       showFeedback("info", "Đang đọc câu...");
       speak(step.promptText, step.promptLang, () => {
-        showFeedback("info", "Bạn có 5 giây suy nghĩ & nói! (Nói xong sẽ chờ 3 giây rồi mới kết thúc câu)");
+        showFeedback("info", "Bắt đầu tính 7 giây! Hãy đọc tiếng Anh hoặc gõ câu trả lời ngay.");
         start5sTimer();
         startAutoListening();
       });
@@ -1079,7 +1034,7 @@
 
       const startTime = Date.now();
       spawnTimer = setInterval(() => {
-        if (Date.now() - startTime >= 5000) {
+        if (Date.now() - startTime >= 7000) {
           clearInterval(spawnTimer);
           spawnTimer = null;
           return;
