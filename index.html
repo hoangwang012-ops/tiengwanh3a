@@ -46,7 +46,7 @@
       box-shadow: 0 10px 25px rgba(0,0,0,0.35);
     }
     header h1 {
-      font-size: 1.45rem;
+      font-size: 2.45rem;
       background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -64,16 +64,16 @@
       padding: 8px 16px;
       border-radius: 14px;
       font-weight: 800;
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
     }
     .btn-test {
-      background: #475569;
+      background: #0f172a;
       color: #fff;
       border: none;
       padding: 8px 12px;
       border-radius: 10px;
-      font-size: 1.5rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -104,8 +104,8 @@
       background: rgba(56, 189, 248, 0.14);
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
     }
-    .mode-btn strong { display: block; font-size: 1.5rem; margin-bottom: 3px; color: #e0f2fe; }
-    .mode-btn span { font-size: 1.5rem; color: var(--muted); }
+    .mode-btn strong { display: block; font-size: 1.2rem; margin-bottom: 3px; color: #e0f2fe; }
+    .mode-btn span { font-size: 1.2rem; color: var(--muted); }
 
     .card {
       background: rgba(30, 41, 59, 0.95);
@@ -127,7 +127,7 @@
       color: #c7d2fe;
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       font-weight: 700;
     }
     select {
@@ -136,7 +136,7 @@
       border: 1px solid #475569;
       border-radius: 10px;
       padding: 6px 10px;
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       max-width: 100%;
     }
 
@@ -169,20 +169,20 @@
       gap: 8px;
     }
     .role-tag {
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--warning);
       font-weight: 700;
     }
     .main-text {
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       font-weight: 700;
       line-height: 1.4;
       color: #ffffff;
     }
     .sub-text {
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       color: #94a3b8;
     }
 
@@ -196,7 +196,7 @@
       padding: 10px 16px;
     }
     .timer-label {
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       color: #fde68a;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -204,7 +204,7 @@
       margin-bottom: 2px;
     }
     .timer-num {
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: #f59e0b;
       line-height: 1.1;
@@ -234,7 +234,7 @@
       border: none;
       border-radius: 12px;
       padding: 12px 18px;
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -252,7 +252,7 @@
       padding: 12px 16px;
       text-align: center;
       font-weight: 600;
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       margin-bottom: 12px;
       display: none;
     }
@@ -272,7 +272,7 @@
       border-radius: 10px;
       padding: 10px 12px;
       color: #fff;
-      font-size: 1.5rem;
+      font-size: 1.2rem;
     }
     .fallback-box button {
       background: #475569;
@@ -285,7 +285,7 @@
     }
 
     .hint-note {
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       color: var(--muted);
       text-align: center;
       margin-top: 10px;
@@ -316,7 +316,7 @@
       z-index: 51;
     }
     .modal-content h2 { font-size: 1.8rem; color: #fde047; margin-bottom: 10px; }
-    .modal-content p { font-size: 1.5rem; color: #e2e8f0; margin-bottom: 20px; line-height: 1.5; }
+    .modal-content p { font-size: 1.8rem; color: #e2e8f0; margin-bottom: 20px; line-height: 1.5; }
 
     /* Fireworks Canvas NẰM TRÊN màn mờ để hiển thị rõ ràng */
     #fireworksCanvas {
@@ -416,7 +416,7 @@
 
       <!-- Đồng hồ đếm ngược 5 giây -->
       <div class="timer-wrap" id="timerWrap">
-        <div class="timer-label">⏱ Đồng hồ đếm ngược 5 giây</div>
+        <div class="timer-label">⏱ Thời gian suy nghĩ (5 giây)</div>
         <div class="timer-num" id="timerNum">5.0s</div>
         <div class="timer-bar-bg">
           <div class="timer-bar-fill" id="timerFill"></div>
@@ -447,7 +447,7 @@
       // 1. Chào hỏi & Làm quen
       [
         { role: "Q", en: "Hello, how are you today?", vi: "Xin chào, hôm nay bạn khỏe không?" },
-        { role: "A", en: "I am fine, thank you.", vi: "Tôi khỏe, cảm ơn bạn." },
+        { role: "A", en: "Good, thank you.", vi: "Khỏe, cảm ơn bạn." },
         { role: "Q", en: "What is your name?", vi: "Tên của bạn là gì?" },
         { role: "A", en: "My name is Alex.", vi: "Tên của tôi là Alex." },
         { role: "Q", en: "Where are you from?", vi: "Bạn đến từ đâu?" },
@@ -640,7 +640,7 @@
       }
       if (!hasStartedSet) {
         btn.disabled = false;
-        btn.textContent = "🔊 Bắt đầu / Đọc câu";
+        btn.textContent = "🔊 BẮT ĐẦU / ĐỌC CÂU";
       } else if (lastAttemptWrong) {
         btn.disabled = false;
         btn.textContent = "🔁 Nghe lại câu này";
@@ -747,15 +747,28 @@
       return (hit / tWords.length) >= 0.75;
     }
 
-    function resetTimerUI() {
+    let postSpeakTimerId = null;
+
+    function clearAllTimers() {
       if (timerId) {
         clearInterval(timerId);
         timerId = null;
       }
+      if (postSpeakTimerId) {
+        clearInterval(postSpeakTimerId);
+        postSpeakTimerId = null;
+      }
+    }
+
+    function resetTimerUI() {
+      clearAllTimers();
+      const label = document.querySelector(".timer-label");
+      if (label) label.textContent = "⏱ Thời gian suy nghĩ (5 giây)";
       document.getElementById("timerNum").textContent = "5.0s";
       document.getElementById("timerFill").style.width = "100%";
     }
 
+    // Bước 1: Dành 5 giây cho người dùng suy nghĩ & bắt đầu nói sau khi Máy đọc xong
     function start5sTimer() {
       resetTimerUI();
       const num = document.getElementById("timerNum");
@@ -765,18 +778,50 @@
       timerId = setInterval(() => {
         left -= 100;
         if (left <= 0) {
-          resetTimerUI();
+          clearAllTimers();
           num.textContent = "0.0s";
           fill.style.width = "0%";
-          if (isListening && recognition) recognition.stop();
+          if (isListening && recognition) {
+            try { recognition.stop(); } catch (e) {}
+          }
           playBuzz();
           lastAttemptWrong = true;
           updatePlayBtnState();
-          showFeedback("err", "Hết 5 giây! Nút \"Nghe lại câu này\" đã mở — bạn nhấn để nghe lại nhé.");
+          showFeedback("err", "Hết 5 giây suy nghĩ! Nút \"Nghe lại câu này\" đã mở — bạn nhấn để nghe lại nhé.");
           return;
         }
         num.textContent = (left / 1000).toFixed(1) + "s";
         fill.style.width = (left / 5000 * 100) + "%";
+      }, 100);
+    }
+
+    // Bước 2: Sau khi người dùng nói xong, chờ 3 giây rồi mới kết thúc / chấm câu
+    function start3sPostSpeakTimer(transcript) {
+      clearAllTimers();
+      if (isListening && recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+      const label = document.querySelector(".timer-label");
+      const num = document.getElementById("timerNum");
+      const fill = document.getElementById("timerFill");
+      if (label) label.textContent = "⏳ Đang chờ 3 giây để kết thúc câu...";
+      showFeedback("info", `Đã nghe: "${transcript}". Chờ 3 giây để kết thúc câu...`);
+
+      let left = 3000;
+      num.textContent = "3.0s";
+      fill.style.width = "100%";
+
+      postSpeakTimerId = setInterval(() => {
+        left -= 100;
+        if (left <= 0) {
+          clearAllTimers();
+          num.textContent = "0.0s";
+          fill.style.width = "0%";
+          evaluateAnswer(transcript);
+          return;
+        }
+        num.textContent = (left / 1000).toFixed(1) + "s";
+        fill.style.width = (left / 3000 * 100) + "%";
       }, 100);
     }
 
@@ -795,7 +840,7 @@
       recognition.onend = () => { isListening = false; };
       recognition.onresult = (e) => {
         const transcript = e.results[0][0].transcript;
-        evaluateAnswer(transcript);
+        start3sPostSpeakTimer(transcript);
       };
       recognition.onerror = () => { isListening = false; };
       try { recognition.start(); } catch (e) {}
@@ -904,7 +949,7 @@
       const step = getStepTarget();
       showFeedback("info", "Đang đọc câu...");
       speak(step.promptText, step.promptLang, () => {
-        showFeedback("info", "Bắt đầu tính 5 giây! Hãy đọc tiếng Anh hoặc gõ câu trả lời ngay.");
+        showFeedback("info", "Bạn có 5 giây suy nghĩ & nói! (Nói xong sẽ chờ 3 giây rồi mới kết thúc câu)");
         start5sTimer();
         startAutoListening();
       });
