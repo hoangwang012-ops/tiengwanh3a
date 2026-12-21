@@ -626,7 +626,7 @@
     let isListening = false;
     let audioCtx = null;
 
-    // Kiểm soát nút Start / Read the sentence
+    // Kiểm soát nút Bắt đầu / Đọc câu
     // Chỉ cho phép nhấn ở câu đầu tiên (currentIndex === 0) hoặc khi người dùng nói sai / hết giờ
     let hasStartedSet = false;
     let lastAttemptWrong = false;
@@ -640,7 +640,7 @@
       }
       if (!hasStartedSet) {
         btn.disabled = false;
-        btn.textContent = "🔊 Start / Read the sentence";
+        btn.textContent = "🔊 Bắt đầu / Đọc câu";
       } else if (lastAttemptWrong) {
         btn.disabled = false;
         btn.textContent = "🔁 Nghe lại câu này";
