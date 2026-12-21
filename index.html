@@ -56,7 +56,8 @@
     .score-box {
       display: flex;
       align-items: center;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
     .score-pill {
       background: linear-gradient(135deg, #f59e0b, #ea580c);
@@ -67,17 +68,19 @@
       font-size: 1.2rem;
       box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
     }
-    .btn-test {
-      background: #1e1b4b;
+    .btn-guide {
+      background: #0ea5e9;
       color: #fff;
       border: none;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 1.2rem;
-      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-size: 1.15rem;
+      font-weight: 700;
       cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
     }
-    .btn-test:hover { background: #64748b; }
+    .btn-guide:hover { background: #38bdf8; color: #0f172a; }
+    .btn-guide:active { transform: scale(0.97); }
 
     .mode-grid {
       display: grid;
@@ -246,6 +249,7 @@
     .btn:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.4); }
     .btn-primary { background: var(--primary-dark); color: #fff; }
     .btn-next { background: var(--success); color: #052e16; }
+    .btn-pause { background: var(--warning); color: #1e1b4b; }
 
     .feedback {
       border-radius: 12px;
@@ -292,6 +296,52 @@
       line-height: 1.4;
     }
 
+    /* Modal Hướng dẫn */
+    #guideModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      padding: 16px;
+    }
+    .guide-content {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 2px solid #38bdf8;
+      border-radius: 22px;
+      padding: 24px 22px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    }
+    .guide-content h2 {
+      font-size: 1.45rem;
+      color: #38bdf8;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .guide-content ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 1.5rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .guide-content li strong { color: #fde047; }
+    .guide-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     /* Celebration Modal (màn mờ nằm DƯỚI pháo hoa) */
     #celebrationModal {
       position: fixed;
@@ -331,6 +381,23 @@
   </style>
 </head>
 <body>
+  <!-- Modal Hướng dẫn -->
+  <div id="guideModal" onclick="if(event.target===this)closeGuide()">
+    <div class="guide-content">
+      <h2>📘 HƯỚNG DẪN SỬ DỤNG</h2>
+      <ul id="guideList">
+        <li><strong>1. Bắt đầu bộ câu:</strong> Nhấn <em>Bắt đầu / Đọc câu</em> ở lần đầu tiên của mỗi bộ. Sau đó Máy sẽ tự động đọc câu tiếp theo.</li>
+        <li><strong>2. Suy nghĩ &amp; nói:</strong> Máy đọc xong sẽ có <strong>7 giây</strong> để bạn suy nghĩ và nói vào micro (hoặc gõ câu tiếng Anh vào ô kiểm tra bên dưới).</li>
+        <li><strong>3. Nghe lại khi sai / hết giờ:</strong> Chỉ khi bạn trả lời sai hoặc hết 7 giây, nút mới mở lại thành <em>Nghe lại câu này</em> để bạn nghe lại.</li>
+        <li><strong>4. Điểm &amp; Chúc mừng:</strong> Đúng cả 6 câu/lượt được <strong>+10 điểm</strong>. Đạt <strong>100 điểm</strong> sẽ bật pháo hoa chúc mừng, nhạc thắng và lời chúc tiếng Việt.</li>
+      </ul>
+      <div class="guide-actions">
+        <button class="btn btn-primary" onclick="readGuideVoice()">🔊 Nghe lại hướng dẫn</button>
+        <button class="btn btn-next" onclick="closeGuide()">ĐÃ HIỂU</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Màn mờ chúc mừng nằm dưới pháo hoa (z-index: 50) -->
   <div id="celebrationModal">
     <div class="modal-content">
@@ -347,11 +414,11 @@
     <header>
       <div>
         <h1>PHẢN XẠ TIẾNG ANH</h1>
-        <p>18 chủ đề • 4 chế độ • 6 câu/lượt • Đúng 6 câu = +10 điểm</p>
+        <p>30 chủ đề • 4 chế độ • 6 câu/lượt • Đúng 6 câu = +10 điểm</p>
       </div>
       <div class="score-box">
         <div class="score-pill">Điểm: <span id="scoreDisplay">0</span> / 100</div>
-        <button class="btn-test" onclick="triggerCelebration()"></button>
+        <button class="btn-guide" onclick="openGuide()">📘 Hướng dẫn</button>
       </div>
     </header>
 
@@ -361,7 +428,7 @@
         <span>Máy đọc từng câu (hỏi &amp; đáp), bạn lặp lại</span>
       </button>
       <button class="mode-btn" onclick="selectMode(2, this)">
-        <strong>2. Nghe Việt → Dịch Anh (5s)</strong>
+        <strong>2. Nghe Việt → Dịch Anh (7s)</strong>
         <span>Máy đọc tiếng Việt, bạn dịch &amp; nói trong 7 giây</span>
       </button>
       <button class="mode-btn" onclick="selectMode(3, this)">
@@ -396,7 +463,20 @@
           <option value="15">Bộ 16: Âm nhạc</option>
           <option value="16">Bộ 17: Thời tiết (Mở rộng)</option>
           <option value="17">Bộ 18: Quê quán</option>
-        </select>
+          <option value="18">Bộ 19: Công nghệ &amp; Điện thoại</option>
+          <option value="19">Bộ 20: Học tập &amp; Trường lớp</option>
+          <option value="20">Bộ 21: Ngân hàng &amp; Tiền bạc</option>
+          <option value="21">Bộ 22: Bưu điện &amp; Giao hàng</option>
+          <option value="22">Bộ 23: Thú cưng &amp; Động vật</option>
+          <option value="23">Bộ 24: Nhà cửa &amp; Nội thất</option>
+          <option value="24">Bộ 25: Giao thông &amp; Xe cộ</option>
+          <option value="25">Bộ 26: Hẹn hò &amp; Gặp gỡ</option>
+          <option value="26">Bộ 27: Đọc sách &amp; Thư viện</option>
+          <option value="27">Bộ 28: Môi trường &amp; Thiên nhiên</option>
+          <option value="28">Bộ 29: Lễ hội &amp; Kỳ nghỉ</option>
+          <option value="29">Bộ 30: Cảm xúc &amp; Lời khuyên</option>
+
+</select>
       </div>
 
       <div class="progress-bar" id="progressBar">
@@ -425,10 +505,12 @@
 
       <div id="feedbackBox" class="feedback"></div>
 
-      <div class="controls">
+            <div class="controls">
         <button class="btn btn-primary" id="playBtn" onclick="playCurrentPrompt()">🔊 Bắt đầu / Đọc câu</button>
+        <button class="btn btn-pause" id="pauseBtn" onclick="togglePause()" disabled>⏸ Tạm dừng</button>
         <button class="btn btn-next" id="nextSetBtn" style="display:none;" onclick="nextRound()">Lượt mới (+10đ) →</button>
       </div>
+
 
       <div class="fallback-box">
         <input type="text" id="manualInput" placeholder="Gõ câu tiếng Anh để kiểm tra nhanh..." />
@@ -442,7 +524,7 @@
   </div>
 
   <script>
-    // Dữ liệu 18 chủ đề giao tiếp — mỗi chủ đề gồm 3 cặp Hỏi & Đáp = 6 câu
+    // Dữ liệu 30 chủ đề giao tiếp — mỗi chủ đề gồm 3 cặp Hỏi & Đáp = 6 câu
     const SETS = [
       // 1. Chào hỏi & Làm quen
       [
@@ -605,8 +687,117 @@
         { role: "A", en: "It is famous for fresh seafood.", vi: "Nơi đó nổi tiếng về hải sản tươi ngon." },
         { role: "Q", en: "How often do you visit your hometown?", vi: "Bạn có thường xuyên về thăm quê không?" },
         { role: "A", en: "I go back during every holiday.", vi: "Tôi đều về quê vào mỗi kỳ nghỉ lễ." }
+      ],
+          // 19. Công nghệ & Điện thoại
+      [
+        { role: "Q", en: "What kind of phone do you use?", vi: "Bạn đang dùng loại điện thoại nào?" },
+        { role: "A", en: "I use an Android smartphone.", vi: "Tôi dùng điện thoại thông minh Android." },
+        { role: "Q", en: "Can I borrow your charger?", vi: "Tôi có thể mượn sạc điện thoại của bạn không?" },
+        { role: "A", en: "Sure, it is on the desk.", vi: "Chắc chắn rồi, nó ở trên bàn làm việc." },
+        { role: "Q", en: "How often do you check your email?", vi: "Bạn có thường xuyên kiểm tra email không?" },
+        { role: "A", en: "I check it every morning.", vi: "Tôi kiểm tra email mỗi buổi sáng." }
+      ],
+      // 20. Học tập & Trường lớp
+      [
+        { role: "Q", en: "What subject do you like best?", vi: "Bạn thích môn học nào nhất?" },
+        { role: "A", en: "I like history and English.", vi: "Tôi thích môn lịch sử và tiếng Anh." },
+        { role: "Q", en: "How long have you studied English?", vi: "Bạn học tiếng Anh bao lâu rồi?" },
+        { role: "A", en: "I have studied it for two years.", vi: "Tôi đã học được hai năm rồi." },
+        { role: "Q", en: "When does the class start?", vi: "Lớp học bắt đầu lúc mấy giờ?" },
+        { role: "A", en: "It starts at nine o'clock.", vi: "Lớp bắt đầu lúc chín giờ." }
+      ],
+      // 21. Ngân hàng & Tiền bạc
+      [
+        { role: "Q", en: "Where can I exchange currency?", vi: "Tôi có thể đổi ngoại tệ ở đâu?" },
+        { role: "A", en: "You can go to the bank across the street.", vi: "Bạn có thể đến ngân hàng ở bên kia đường." },
+        { role: "Q", en: "I would like to open a bank account.", vi: "Tôi muốn mở một tài khoản ngân hàng." },
+        { role: "A", en: "Please show me your passport.", vi: "Vui lòng cho tôi xem hộ chiếu của bạn." },
+        { role: "Q", en: "Is there an ATM near here?", vi: "Có cây ATM nào gần đây không?" },
+        { role: "A", en: "Yes, it is inside the supermarket.", vi: "Có, nó ở bên trong siêu thị." }
+      ],
+      // 22. Bưu điện & Giao hàng
+      [
+        { role: "Q", en: "I want to send this package to Hanoi.", vi: "Tôi muốn gửi kiện hàng này ra Hà Nội." },
+        { role: "A", en: "Please put it on the scale.", vi: "Vui lòng đặt nó lên bàn cân." },
+        { role: "Q", en: "How long will delivery take?", vi: "Việc giao hàng sẽ mất bao lâu?" },
+        { role: "A", en: "It will take about three days.", vi: "Sẽ mất khoảng ba ngày." },
+        { role: "Q", en: "How much is the shipping fee?", vi: "Phí vận chuyển là bao nhiêu?" },
+        { role: "A", en: "It is five dollars in total.", vi: "Tổng cộng là năm đô la." }
+      ],
+      // 23. Thú cưng & Động vật
+      [
+        { role: "Q", en: "Do you have any pets at home?", vi: "Ở nhà bạn có nuôi thú cưng nào không?" },
+        { role: "A", en: "Yes, I have a cute cat.", vi: "Có, tôi có một chú mèo dễ thương." },
+        { role: "Q", en: "What is your dog's name?", vi: "Chú chó của bạn tên là gì?" },
+        { role: "A", en: "His name is Lucky.", vi: "Tên của nó là Lucky." },
+        { role: "Q", en: "How often do you walk your dog?", vi: "Bạn có thường dắt chó đi dạo không?" },
+        { role: "A", en: "I walk him every evening.", vi: "Tôi dắt nó đi dạo mỗi buổi tối." }
+      ],
+      // 24. Nhà cửa & Nội thất
+      [
+        { role: "Q", en: "Do you live in a house or an apartment?", vi: "Bạn sống ở nhà riêng hay căn hộ chung cư?" },
+        { role: "A", en: "I live in a small apartment.", vi: "Tôi sống trong một căn hộ nhỏ." },
+        { role: "Q", en: "How many bedrooms does it have?", vi: "Căn hộ có bao nhiêu phòng ngủ?" },
+        { role: "A", en: "It has two bedrooms and a balcony.", vi: "Nó có hai phòng ngủ và một ban công." },
+        { role: "Q", en: "Is your neighborhood quiet?", vi: "Khu phố của bạn có yên tĩnh không?" },
+        { role: "A", en: "Yes, it is very peaceful and safe.", vi: "Có, ở đó rất yên bình và an toàn." }
+      ],
+      // 25. Giao thông & Xe cộ
+      [
+        { role: "Q", en: "How do you usually go to work?", vi: "Bạn thường đi làm bằng phương tiện gì?" },
+        { role: "A", en: "I usually ride my motorbike.", vi: "Tôi thường đi xe máy." },
+        { role: "Q", en: "How long is your daily commute?", vi: "Thời gian đi lại hằng ngày của bạn mất bao lâu?" },
+        { role: "A", en: "It takes about twenty minutes.", vi: "Mất khoảng hai mươi phút." },
+        { role: "Q", en: "Is traffic heavy in the morning?", vi: "Buổi sáng giao thông có đông đúc không?" },
+        { role: "A", en: "Yes, there are many cars on the road.", vi: "Có, có rất nhiều ô tô trên đường." }
+      ],
+      // 26. Hẹn hò & Gặp gỡ
+      [
+        { role: "Q", en: "Are you free this Saturday evening?", vi: "Tối thứ Bảy này bạn có rảnh không?" },
+        { role: "A", en: "Yes, I have no plans yet.", vi: "Có, tôi chưa có kế hoạch gì cả." },
+        { role: "Q", en: "Would you like to grab a coffee?", vi: "Bạn có muốn đi uống cà phê không?" },
+        { role: "A", en: "That sounds like a great idea.", vi: "Nghe thật là một ý kiến hay." },
+        { role: "Q", en: "Where should we meet?", vi: "Chúng ta nên gặp nhau ở đâu?" },
+        { role: "A", en: "Let's meet in front of the cinema.", vi: "Hãy gặp nhau ở trước rạp chiếu phim nhé." }
+      ],
+      // 27. Đọc sách & Thư viện
+      [
+        { role: "Q", en: "Do you enjoy reading books?", vi: "Bạn có thích đọc sách không?" },
+        { role: "A", en: "Yes, I read before going to bed.", vi: "Có, tôi thường đọc sách trước khi đi ngủ." },
+        { role: "Q", en: "What kind of books do you prefer?", vi: "Bạn thích thể loại sách nào hơn?" },
+        { role: "A", en: "I enjoy novels and history books.", vi: "Tôi thích tiểu thuyết và sách lịch sử." },
+        { role: "Q", en: "Where is the nearest library?", vi: "Thư viện gần nhất ở đâu?" },
+        { role: "A", en: "It is right behind the post office.", vi: "Nó ở ngay phía sau bưu điện." }
+      ],
+      // 28. Môi trường & Thiên nhiên
+      [
+        { role: "Q", en: "Do you like spending time in nature?", vi: "Bạn có thích dành thời gian hòa mình với thiên nhiên không?" },
+        { role: "A", en: "Yes, I love hiking in the mountains.", vi: "Có, tôi rất thích đi bộ leo núi." },
+        { role: "Q", en: "How can we protect the environment?", vi: "Chúng ta có thể bảo vệ môi trường bằng cách nào?" },
+        { role: "A", en: "We should recycle and use less plastic.", vi: "Chúng ta nên tái chế và dùng ít đồ nhựa hơn." },
+        { role: "Q", en: "Are there many parks in your city?", vi: "Thành phố của bạn có nhiều công viên không?" },
+        { role: "A", en: "Yes, there is a big park near my house.", vi: "Có, có một công viên lớn gần nhà tôi." }
+      ],
+      // 29. Lễ hội & Kỳ nghỉ
+      [
+        { role: "Q", en: "What is your favorite holiday?", vi: "Kỳ nghỉ lễ yêu thích của bạn là gì?" },
+        { role: "A", en: "My favorite holiday is Lunar New Year.", vi: "Kỳ nghỉ yêu thích của tôi là Tết Nguyên Đán." },
+        { role: "Q", en: "How do you celebrate New Year?", vi: "Bạn đón năm mới như thế nào?" },
+        { role: "A", en: "I gather with my family and eat traditional food.", vi: "Tôi quây quần bên gia đình và ăn các món truyền thống." },
+        { role: "Q", en: "Where did you go on your last vacation?", vi: "Kỳ nghỉ trước bạn đã đi đâu?" },
+        { role: "A", en: "I visited Da Nang with my friends.", vi: "Tôi đã đi thăm Đà Nẵng cùng bạn bè." }
+      ],
+      // 30. Cảm xúc & Lời khuyên
+      [
+        { role: "Q", en: "You look tired, are you okay?", vi: "Trông bạn có vẻ mệt, bạn ổn chứ?" },
+        { role: "A", en: "I stayed up late working last night.", vi: "Tối qua tôi thức khuya làm việc." },
+        { role: "Q", en: "What should I do to sleep better?", vi: "Tôi nên làm gì để ngủ ngon hơn?" },
+        { role: "A", en: "You should drink warm tea and relax.", vi: "Bạn nên uống trà ấm và thư giãn." },
+        { role: "Q", en: "Thank you for your helpful advice.", vi: "Cảm ơn lời khuyên hữu ích của bạn." },
+        { role: "A", en: "You are welcome, take care of yourself.", vi: "Không có gì, hãy giữ gìn sức khỏe nhé." }
       ]
-    ];
+
+];
 
     // Chuỗi nốt nhạc chiến thắng (winNotes)
     const winNotes = [
@@ -627,9 +818,31 @@
     let audioCtx = null;
 
     // Kiểm soát nút Bắt đầu / Đọc câu
-    // Chỉ cho phép nhấn ở câu đầu tiên (currentIndex === 0) hoặc khi người dùng nói sai / hết giờ
     let hasStartedSet = false;
     let lastAttemptWrong = false;
+    let isPaused = false;
+    let remainingTime = 7000;
+
+    const GUIDE_VOICE_TEXT =
+      "Hướng dẫn sử dụng. " +
+      "Một: Bắt đầu bộ câu. Nhấn Bắt đầu hoặc Đọc câu ở lần đầu tiên của mỗi bộ. Sau đó máy sẽ tự động đọc câu tiếp theo. " +
+      "Hai: Suy nghĩ và nói. Máy đọc xong sẽ có 7 giây để bạn suy nghĩ và nói vào mi-crô, hoặc gõ câu tiếng Anh vào ô kiểm tra bên dưới. " +
+      "Ba: Nghe lại khi sai hoặc hết giờ. Chỉ khi bạn trả lời sai hoặc hết 7 giây, nút mới mở lại thành Nghe lại câu này để bạn nghe lại. " +
+      "Bốn: Điểm và chúc mừng. Đúng cả 6 câu một lượt được cộng 10 điểm. Đạt 100 điểm sẽ bật pháo hoa chúc mừng, nhạc thắng và lời chúc tiếng Việt.";
+
+    function readGuideVoice() {
+      speak(GUIDE_VOICE_TEXT, "vi-VN");
+    }
+
+    function openGuide() {
+      document.getElementById("guideModal").style.display = "flex";
+      readGuideVoice();
+    }
+
+    function closeGuide() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("guideModal").style.display = "none";
+    }
 
     function updatePlayBtnState() {
       const btn = document.getElementById("playBtn");
@@ -747,24 +960,29 @@
       return (hit / tWords.length) >= 0.75;
     }
 
-    function resetTimerUI() {
+        function resetTimerUI() {
       if (timerId) {
         clearInterval(timerId);
         timerId = null;
+      }
+      isPaused = false;
+      remainingTime = 7000;
+      const pauseBtn = document.getElementById("pauseBtn");
+      if (pauseBtn) {
+        pauseBtn.disabled = true;
+        pauseBtn.textContent = "⏸ Tạm dừng";
       }
       document.getElementById("timerNum").textContent = "7.0s";
       document.getElementById("timerFill").style.width = "100%";
     }
 
-    function start5sTimer() {
-      resetTimerUI();
+    function runCountdown() {
       const num = document.getElementById("timerNum");
       const fill = document.getElementById("timerFill");
-      let left = 7000;
 
       timerId = setInterval(() => {
-        left -= 100;
-        if (left <= 0) {
+        remainingTime -= 100;
+        if (remainingTime <= 0) {
           resetTimerUI();
           num.textContent = "0.0s";
           fill.style.width = "0%";
@@ -775,9 +993,41 @@
           showFeedback("err", "Hết 7 giây! Nút \"Nghe lại câu này\" đã mở — bạn nhấn để nghe lại nhé.");
           return;
         }
-        num.textContent = (left / 1000).toFixed(1) + "s";
-        fill.style.width = (left / 7000 * 100) + "%";
+        num.textContent = (remainingTime / 1000).toFixed(1) + "s";
+        fill.style.width = (remainingTime / 7000 * 100) + "%";
       }, 100);
+    }
+
+    function start5sTimer() {
+      resetTimerUI();
+      remainingTime = 7000;
+      document.getElementById("pauseBtn").disabled = false;
+      runCountdown();
+    }
+
+    function togglePause() {
+      if (currentIndex >= 6 || !hasStartedSet) return;
+      const pauseBtn = document.getElementById("pauseBtn");
+
+      if (!isPaused) {
+        isPaused = true;
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        if (isListening && recognition) {
+          try { recognition.stop(); } catch (e) {}
+        }
+        pauseBtn.textContent = "▶ Tiếp tục";
+        showFeedback("info", "⏸ Đã tạm dừng. Nhấn \"Tiếp tục\" để chạy tiếp đồng hồ.");
+      } else {
+        isPaused = false;
+        pauseBtn.textContent = "⏸ Tạm dừng";
+        showFeedback("info", "▶ Tiếp tục đếm ngược! Hãy nói hoặc gõ câu trả lời.");
+        runCountdown();
+        startAutoListening();
+      }
     }
 
     function startAutoListening() {
@@ -912,7 +1162,6 @@
 
     function playCurrentPrompt() {
       if (currentIndex >= 6) return;
-      // Chỉ cho phép nhấn nếu chưa bắt đầu bộ HOẶC vừa trả lời sai / hết giờ
       if (hasStartedSet && !lastAttemptWrong) return;
       hasStartedSet = true;
       lastAttemptWrong = false;
@@ -934,7 +1183,7 @@
 
         const advance = () => {
           currentIndex++;
-          renderStep(true); // Tự động đọc câu tiếp theo
+          renderStep(true);
         };
 
         if (currentMode === 4 && step.machineReply) {
@@ -988,7 +1237,7 @@
       resetSetState();
     }
 
-    // --- Pháo hoa LỚN trên màn mờ trong 5 giây + Nhạc thắng + Lời nói chúc mừng tiếng Việt ---
+    // --- Pháo hoa LỚN trên màn mờ + Nhạc thắng + Lời nói chúc mừng tiếng Việt ---
     let fwAnimId = null;
     let spawnTimer = null;
     let particles = [];
