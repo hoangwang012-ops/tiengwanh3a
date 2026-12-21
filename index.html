@@ -2,1129 +2,1092 @@
 <html lang="vi" translate="no">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dịch Nghe Tiếng Anh, Đoạn Văn & Hình Ảnh Việt ↔ Anh</title>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Phản Xạ Tiếng Anh — 18 Chủ Đề Giao Tiếp</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-light: #334155;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      background: #FFFFCC;
-      color: #FF0000;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: var(--text);
+      min-height: 100vh;
       padding: 16px;
+      overflow-x: hidden;
     }
-    .app {
-      max-width: 1020px;
+    .container {
+      max-width: 780px;
       margin: 0 auto;
+      position: relative;
+      z-index: 2;
     }
-    .header-row {
+    header {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 20px;
+      padding: 18px 20px;
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
     }
-    .header-actions {
+    header h1 {
+      font-size: 1.45rem;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+    header p { font-size: 1.5rem; color: var(--muted); margin-top: 4px; }
+    .score-box {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    h1 {
-      font-size: 1.35rem;
-      margin: 0;
-    }
-    .sub {
-      color: #0033FF;
-      font-size: 1.2rem;
-      margin-bottom: 12px;
-    }
-    .banner {
-      background: #0000CC;
-      border: 1px solid #475569;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 0.85rem;
-      color: #e2e8f0;
-    }
-    .banner-warn {
-      border-color: #f59e0b;
-      background: rgba(245, 158, 11, 0.12);
-      color: #fde68a;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 780px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
+      align-items: center;
       gap: 12px;
     }
-    .card-full {
-      margin-top: 16px;
+    .score-pill {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
     }
-    .card-header {
+    .btn-test {
+      background: #475569;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-test:hover { background: #64748b; }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 560px) {
+      .mode-grid { grid-template-columns: 1fr; }
+    }
+    .mode-btn {
+      background: var(--card);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mode-btn:hover { background: var(--card-light); transform: translateY(-1px); }
+    .mode-btn.active {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.14);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+    }
+    .mode-btn strong { display: block; font-size: 1.5rem; margin-bottom: 3px; color: #e0f2fe; }
+    .mode-btn span { font-size: 1.5rem; color: var(--muted); }
+
+    .card {
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
     }
     .badge {
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 5px 10px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: #334155;
-      color: #e2e8f0;
-    }
-    .status {
-      font-size: 0.82rem;
-      color: #38bdf8;
-    }
-    .label {
-      font-size: 0.8rem;
-      color: #94a3b8;
-      margin-bottom: 4px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .box {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 10px 12px;
-      min-height: 76px;
-      max-height: 220px;
-      overflow-y: auto;
-      font-size: 0.96rem;
-      line-height: 1.5;
-      white-space: pre-wrap;
-    }
-    textarea {
-      width: 100%;
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      border-radius: 10px;
-      padding: 10px 12px;
-      min-height: 110px;
-      resize: vertical;
-      font-size: 0.96rem;
-      line-height: 1.5;
-    }
-    textarea:focus, select:focus {
-      outline: none;
-      border-color: #38bdf8;
+      font-size: 1.5rem;
+      font-weight: 700;
     }
     select {
       background: #0f172a;
-      color: #f8fafc;
+      color: var(--text);
       border: 1px solid #475569;
       border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.88rem;
+      padding: 6px 10px;
+      font-size: 1.5rem;
+      max-width: 100%;
     }
-    .result-en {
-      color: #4ade80;
-      font-weight: 600;
+
+    .progress-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
     }
-    .result-vi {
-      color: #fbbf24;
-      font-weight: 600;
+    .dot {
+      height: 8px;
+      border-radius: 999px;
+      background: #334155;
+      transition: background 0.3s;
     }
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: opacity 0.15s, transform 0.1s;
-    }
-    button:active { transform: scale(0.98); }
-    button:hover:not(:disabled) { opacity: 0.92; }
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .btn-en { background: #0d9488; color: #fff; flex: 1; }
-    .btn-done-en { background: #d97706; color: #fff; flex: 1; }
-    .btn-vi-mic { background: #2563eb; color: #fff; flex: 1; }
-    .btn-vi-trans { background: #16a34a; color: #fff; flex: 1; }
-    .btn-img-top { background: #e11d48; color: #fff; padding: 8px 14px; }
-    .btn-cam { background: #e11d48; color: #fff; flex: 1; }
-    .btn-gallery { background: #0284c7; color: #fff; flex: 1; }
-    .btn-sec { background: #334155; color: #f8fafc; }
-    .btn-guide { background: #7c3aed; color: #fff; padding: 8px 14px; }
-    .btn-listening { background: #dc2626 !important; animation: pulse 1.2s infinite; }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.65; }
-    }
-    .sentence-log {
+    .dot.done { background: var(--success); }
+    .dot.current { background: var(--primary); box-shadow: 0 0 8px var(--primary); }
+
+    .prompt-box {
       background: #0f172a;
       border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 10px 12px;
-      min-height: 150px;
-      max-height: 280px;
-      overflow-y: auto;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+      min-height: 130px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-    }
-    .sentence-pair {
-      border-bottom: 1px solid #1e293b;
-      padding-bottom: 6px;
-    }
-    .sentence-pair:last-child { border-bottom: none; padding-bottom: 0; }
-    .en-line { color: #e2e8f0; font-size: 0.92rem; }
-    .vi-line { color: #fbbf24; font-weight: 600; font-size: 0.95rem; margin-top: 2px; }
-    .debug-line { color: #94a3b8; font-size: 0.76rem; margin-top: 2px; }
-    .opt-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      flex-wrap: wrap;
-    }
-    .img-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    @media (max-width: 780px) {
-      .img-grid { grid-template-columns: 1fr; }
-    }
-    .preview-frame {
-      background: #0f172a;
-      border: 1px dashed #475569;
-      border-radius: 10px;
-      min-height: 180px;
-      max-height: 300px;
-      display: flex;
-      align-items: center;
       justify-content: center;
-      overflow: hidden;
-      padding: 8px;
-      color: #64748b;
-      font-size: 0.88rem;
+      gap: 8px;
+    }
+    .role-tag {
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--warning);
+      font-weight: 700;
+    }
+    .main-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #ffffff;
+    }
+    .sub-text {
+      font-size: 1.5rem;
+      color: #94a3b8;
+    }
+
+    .timer-wrap {
+      margin: 0 auto 14px;
       text-align: center;
+      max-width: 340px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 14px;
+      padding: 10px 16px;
     }
-    .preview-frame img {
-      max-width: 100%;
-      max-height: 280px;
-      border-radius: 8px;
-      object-fit: contain;
+    .timer-label {
+      font-size: 1.5rem;
+      color: #fde68a;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      margin-bottom: 2px;
     }
-    .progress-wrap {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 999px;
+    .timer-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #f59e0b;
+      line-height: 1.1;
+    }
+    .timer-bar-bg {
       height: 10px;
+      background: #334155;
+      border-radius: 999px;
       overflow: hidden;
-      display: none;
+      margin-top: 8px;
     }
-    .progress-wrap.active { display: block; }
-    .progress-bar {
+    .timer-bar-fill {
       height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #e11d48, #f59e0b);
-      transition: width 0.2s ease;
+      width: 100%;
+      background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444);
+      transition: width 0.1s linear;
     }
-    .modal-overlay {
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.4); }
+    .btn-primary { background: var(--primary-dark); color: #fff; }
+    .btn-next { background: var(--success); color: #052e16; }
+
+    .feedback {
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
       display: none;
+    }
+    .feedback.ok { display: block; background: rgba(34, 197, 94, 0.18); border: 1px solid #22c55e; color: #bbf7d0; }
+    .feedback.err { display: block; background: rgba(239, 68, 68, 0.18); border: 1px solid #ef4444; color: #fecaca; }
+    .feedback.info { display: block; background: rgba(56, 189, 248, 0.15); border: 1px solid #38bdf8; color: #bae6fd; }
+
+    .fallback-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .fallback-box input {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 1.5rem;
+    }
+    .fallback-box button {
+      background: #475569;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hint-note {
+      font-size: 1.5rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    /* Celebration Modal (màn mờ nằm DƯỚI pháo hoa) */
+    #celebrationModal {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      z-index: 999;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
       align-items: center;
       justify-content: center;
+      z-index: 50;
       padding: 16px;
     }
-    .modal-overlay.open { display: flex; }
-    .modal-box {
-      background: #1e293b;
-      border: 1px solid #475569;
-      border-radius: 16px;
-      max-width: 660px;
+    .modal-content {
+      background: linear-gradient(135deg, rgba(30,41,59,0.92), rgba(49,46,129,0.92));
+      border: 2px solid #f59e0b;
+      border-radius: 24px;
+      padding: 28px 24px;
+      max-width: 420px;
       width: 100%;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      position: relative;
+      z-index: 51;
     }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #334155;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+    .modal-content h2 { font-size: 1.8rem; color: #fde047; margin-bottom: 10px; }
+    .modal-content p { font-size: 1.5rem; color: #e2e8f0; margin-bottom: 20px; line-height: 1.5; }
+
+    /* Fireworks Canvas NẰM TRÊN màn mờ để hiển thị rõ ràng */
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 80;
+      display: none;
     }
-    .guide-list {
-      margin: 0;
-      padding-left: 20px;
-      line-height: 1.65;
-      font-size: 0.92rem;
-      color: #e2e8f0;
-    }
-    .guide-list li { margin-bottom: 8px; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="header-row">
-      <h1>📝 PHIÊN DỊCH Nghe Tiếng Anh, Đoạn Văn & Hình Ảnh Việt ↔ Anh</h1>
-      <div class="header-actions">
-        <button id="btnQuickImgTranslate" class="btn-img-top" type="button">📷 DỊCH BẰNG HÌNH ẢNH</button>
-        <button id="btnOpenGuide" class="btn-guide" type="button">📘 HƯỚNG DẪN</button>
-      </div>
-    </div>
-    <div class="sub">1. Nghe tiếng Anh → Chữ tiếng Việt | 2. Đoạn văn Việt → Chữ Anh | 3. Chụp camera hoặc chọn ảnh để dịch chữ trên ảnh.</div>
-
-    
-
-    <div class="grid">
-      <!-- CHỨC NĂNG 1: NGHE TIẾNG ANH -> HIỆN CHỮ TIẾNG VIỆT TỪNG CÂU -->
-      <div class="card">
-        <div class="card-header">
-          <span class="badge">1. NGHE TIẾNG ANH → CHỮ TIẾNG VIỆT</span>
-          <span id="statusEn" class="status">Sẵn sàng</span>
-        </div>
-
-        <div>
-          <div class="label">Câu tiếng Anh đang nghe tạm thời:</div>
-          <div id="liveEnBox" class="box" style="min-height: 54px; color: #94a3b8;">—</div>
-        </div>
-
-        <div>
-          <div class="label">
-            <span>Từng câu tiếng Anh đã nghe &amp; dịch sang tiếng Việt:</span>
-            <button id="btnCopyEnLog" class="btn-sec" type="button" style="padding: 3px 8px; font-size: 0.76rem;">📋 Sao chép</button>
-          </div>
-          <div id="enToViLog" class="sentence-log">
-            <div style="color: #64748b; font-size: 0.88rem;">Chưa có câu nào. Bấm "Bắt đầu nghe tiếng Anh" để thu từng câu...</div>
-          </div>
-        </div>
-
-        <div class="opt-row">
-          <input id="chkContinuousEn" type="checkbox" checked />
-          <label for="chkContinuousEn">Nghe liên tục nhiều câu (tự dịch ngay khi dứt từng câu)</label>
-        </div>
-
-        <div class="btn-row">
-          <button id="btnToggleEn" class="btn-en" type="button">🎧 Bắt đầu nghe tiếng Anh</button>
-          <button id="btnFinishEn" class="btn-done-en" type="button" disabled>✅ Dừng &amp; dịch câu đã đọc</button>
-          <button id="btnClearEn" class="btn-sec" type="button">🗑️ Xóa</button>
-        </div>
-      </div>
-
-      <!-- CHỨC NĂNG 2: VIẾT HOẶC ĐỌC ĐOẠN VĂN TIẾNG VIỆT -> CHỮ ANH -->
-      <div class="card">
-        <div class="card-header">
-          <span class="badge">2. VIẾT / ĐỌC ĐOẠN VĂN VIỆT → CHỮ ANH</span>
-          <span id="statusVi" class="status">Sẵn sàng</span>
-        </div>
-
-        <div>
-          <div class="label">
-            <span>Đoạn văn tiếng Việt (nhập chữ hoặc bấm mic để đọc thêm):</span>
-            <button id="btnClearViInput" class="btn-sec" type="button" style="padding: 3px 8px; font-size: 0.76rem;">Xóa đoạn tiếng Việt</button>
-          </div>
-          <textarea id="viParagraphInput" placeholder="Nhập đoạn văn tiếng Việt vào đây, hoặc bấm nút '🎤 Đọc đoạn tiếng Việt' bên dưới để đọc nhiều câu liên tiếp..."></textarea>
-        </div>
-
-        <div class="btn-row">
-          <button id="btnMicVi" class="btn-vi-mic" type="button">🎤 Đọc đoạn tiếng Việt</button>
-          <button id="btnTranslateVi" class="btn-vi-trans" type="button">🌐 Dịch sang tiếng Anh</button>
-        </div>
-
-        <div>
-          <div class="label">
-            <span>Bản dịch tiếng Anh (chữ):</span>
-            <button id="btnCopyEnOut" class="btn-sec" type="button" style="padding: 3px 8px; font-size: 0.76rem;">📋 Sao chép tiếng Anh</button>
-          </div>
-          <div id="enParagraphOutput" class="box result-en" style="min-height: 110px;">—</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- CHỨC NĂNG 3: DỊCH BẰNG HÌNH ẢNH (CAMERA ĐIỆN THOẠI / CHỌN ẢNH) -->
-    <div id="imageTranslateSection" class="card card-full">
-      <div class="card-header">
-        <span class="badge">3. 📷 DỊCH BẰNG HÌNH ẢNH (CAMERA ĐIỆN THOẠI / ẢNH CHỤP)</span>
-        <span id="statusImg" class="status">Sẵn sàng</span>
-      </div>
-
-      <div class="opt-row">
-        <label for="imgDirectionSelect"><strong>Chiều dịch chữ trên ảnh:</strong></label>
-        <select id="imgDirectionSelect">
-          <option value="en-vi" selected>Tiếng Anh trên ảnh → Dịch sang Tiếng Việt</option>
-          <option value="vi-en">Tiếng Việt trên ảnh → Dịch sang Tiếng Anh</option>
-        </select>
-      </div>
-
-      <!-- Input ẩn mở camera sau trên điện thoại và input chọn ảnh từ thư viện -->
-      <input id="cameraInput" type="file" accept="image/*" capture="environment" style="display:none;" />
-      <input id="galleryInput" type="file" accept="image/*" style="display:none;" />
-
-      <div class="btn-row">
-        <button id="btnCaptureCamera" class="btn-cam" type="button">📷 Chụp camera để dịch ngay</button>
-        <button id="btnPickGallery" class="btn-gallery" type="button">🖼️ Chọn ảnh có sẵn</button>
-        <button id="btnReTranslateImg" class="btn-vi-trans" type="button">🌐 Dịch lại chữ đã nhận</button>
-        <button id="btnClearImg" class="btn-sec" type="button">🗑️ Xóa ảnh</button>
-      </div>
-
-      <div id="ocrProgressWrap" class="progress-wrap">
-        <div id="ocrProgressBar" class="progress-bar"></div>
-      </div>
-
-      <div class="img-grid">
-        <div>
-          <div class="label">Ảnh đã chụp / đã chọn:</div>
-          <div id="imgPreviewBox" class="preview-frame">Chưa có ảnh. Trên điện thoại, bấm "📷 Chụp camera để dịch ngay" để chụp biển báo, sách, thực đơn...</div>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <div>
-            <div class="label">
-              <span>Chữ nhận diện được từ ảnh (có thể sửa tay nếu mờ):</span>
-              <button id="btnCopyOcrText" class="btn-sec" type="button" style="padding: 3px 8px; font-size: 0.76rem;">📋 Sao chép</button>
-            </div>
-            <textarea id="ocrTextOutput" style="min-height: 82px;" placeholder="Văn bản quét từ hình ảnh sẽ hiện ở đây..."></textarea>
-          </div>
-
-          <div>
-            <div class="label">
-              <span>Kết quả dịch từ hình ảnh:</span>
-              <button id="btnCopyImgTrans" class="btn-sec" type="button" style="padding: 3px 8px; font-size: 0.76rem;">📋 Sao chép bản dịch</button>
-            </div>
-            <div id="imgTranslatedOutput" class="box result-vi" style="min-height: 86px;">—</div>
-          </div>
-        </div>
-      </div>
+  <!-- Màn mờ chúc mừng nằm dưới pháo hoa (z-index: 50) -->
+  <div id="celebrationModal">
+    <div class="modal-content">
+      <h2>🎉 CHÚC MỪNG BẠN! 🎉</h2>
+      <p>Bạn đã xuất sắc đạt <strong>100 ĐIỂM</strong> Phản Xạ Tiếng Anh!<br>Khả năng nghe - dịch - nói của bạn thật tuyệt vời!</p>
+      <button class="btn btn-next" onclick="closeCelebration()">TIẾP TỤC LUYỆN TẬP</button>
     </div>
   </div>
 
-  <!-- MODAL HƯỚNG DẪN -->
-  <div id="guideModal" class="modal-overlay" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 style="margin:0; font-size:1.1rem;">📘 HƯỚNG DẪN SỬ DỤNG</h2>
-        <button id="btnCloseGuide" class="btn-sec" type="button" style="padding:6px 12px;">✕ Đóng</button>
+  <!-- Pháo hoa nằm TRÊN màn mờ (z-index: 80) để luôn sáng rõ -->
+  <canvas id="fireworksCanvas"></canvas>
+
+  <div class="container">
+    <header>
+      <div>
+        <h1>PHẢN XẠ TIẾNG ANH</h1>
+        <p>18 chủ đề • 4 chế độ • 6 câu/lượt • Đúng 6 câu = +10 điểm</p>
       </div>
-      <ol class="guide-list">
-        <li><strong>Chức năng 1 (Nghe tiếng Anh → Dịch chữ tiếng Việt từng câu):</strong> Bấm <strong>🎧 Bắt đầu nghe tiếng Anh</strong>. Khi người nói tiếng Anh đọc xong, bấm <strong>✅ Dừng &amp; dịch câu đã đọc</strong> để dừng ngay và dịch phần tiếng Anh vừa đọc sang tiếng Việt.</li>
-        <li><strong>Chức năng 2 (Viết hoặc đọc đoạn văn tiếng Việt → Dịch chữ tiếng Anh):</strong> Gõ đoạn văn tiếng Việt vào ô hoặc bấm <strong>🎤 Đọc đoạn tiếng Việt</strong> để đọc nhiều câu liên tục, rồi bấm <strong>🌐 Dịch sang tiếng Anh</strong>.</li>
-        <li><strong>Chức năng 3 (📷 DỊCH BẰNG HÌNH ẢNH cho điện thoại):</strong> Bấm nút <strong>📷 DỊCH BẰNG HÌNH ẢNH</strong> trên cùng (hoặc <strong>📷 Chụp camera để dịch ngay</strong> ở mục 3). Trên điện thoại (iPhone / Android), trình duyệt sẽ mở thẳng camera sau để bạn chụp trang sách, bảng hiệu, hướng dẫn sử dụng; máy tự quét chữ (OCR) và dịch sang ngôn ngữ bạn chọn.</li>
-        <li><strong>Lưu ý quyền truy cập:</strong> Nên mở file qua trang web <code>https://</code> hoặc <code>http://localhost</code> để điện thoại cho phép mở camera và micro ổn định nhất.</li>
-      </ol>
+      <div class="score-box">
+        <div class="score-pill">Điểm: <span id="scoreDisplay">0</span> / 100</div>
+        <button class="btn-test" onclick="triggerCelebration()">Test 100đ</button>
+      </div>
+    </header>
+
+    <div class="mode-grid">
+      <button class="mode-btn active" onclick="selectMode(1, this)">
+        <strong>1. Nghe &amp; Đọc theo (Anh)</strong>
+        <span>Máy đọc từng câu (hỏi &amp; đáp), bạn lặp lại</span>
+      </button>
+      <button class="mode-btn" onclick="selectMode(2, this)">
+        <strong>2. Nghe Việt → Dịch Anh (5s)</strong>
+        <span>Máy đọc tiếng Việt, bạn dịch &amp; nói trong 5 giây</span>
+      </button>
+      <button class="mode-btn" onclick="selectMode(3, this)">
+        <strong>3. Máy hỏi → Bạn trả lời</strong>
+        <span>Máy hỏi tiếng Anh, bạn đáp lại câu trả lời</span>
+      </button>
+      <button class="mode-btn" onclick="selectMode(4, this)">
+        <strong>4. Bạn hỏi → Máy trả lời</strong>
+        <span>Bạn đọc câu hỏi tiếng Anh, máy trả lời</span>
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="top-bar">
+        <span class="badge" id="stepBadge">Câu 1 / 6</span>
+        <select id="setSelect" onchange="changeSet()">
+          <option value="0">Bộ 1: Chào hỏi &amp; Làm quen</option>
+          <option value="1">Bộ 2: Mua sắm &amp; Giá cả</option>
+          <option value="2">Bộ 3: Hỏi đường &amp; Di chuyển</option>
+          <option value="3">Bộ 4: Nhà hàng &amp; Gọi món</option>
+          <option value="4">Bộ 5: Du lịch &amp; Sân bay</option>
+          <option value="5">Bộ 6: Khách sạn &amp; Đặt phòng</option>
+          <option value="6">Bộ 7: Công sở &amp; Phỏng vấn</option>
+          <option value="7">Bộ 8: Sức khỏe &amp; Phòng khám</option>
+          <option value="8">Bộ 9: Thời tiết &amp; Kế hoạch</option>
+          <option value="9">Bộ 10: Sở thích &amp; Giải trí</option>
+          <option value="10">Bộ 11: Hôn nhân</option>
+          <option value="11">Bộ 12: Con cái</option>
+          <option value="12">Bộ 13: Nghề nghiệp</option>
+          <option value="13">Bộ 14: Ăn uống</option>
+          <option value="14">Bộ 15: Thể thao</option>
+          <option value="15">Bộ 16: Âm nhạc</option>
+          <option value="16">Bộ 17: Thời tiết (Mở rộng)</option>
+          <option value="17">Bộ 18: Quê quán</option>
+        </select>
+      </div>
+
+      <div class="progress-bar" id="progressBar">
+        <div class="dot current"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+
+      <div class="prompt-box">
+        <div class="role-tag" id="roleTag">LƯỢT NGHE &amp; ĐỌC THEO</div>
+        <div class="main-text" id="mainText">Bấm "Bắt đầu / Đọc câu" để nghe</div>
+        <div class="sub-text" id="subText">Chỉ nhấn lần đầu của từng bộ, sau đó Máy tự đọc câu tiếp theo</div>
+      </div>
+
+      <!-- Đồng hồ đếm ngược 5 giây -->
+      <div class="timer-wrap" id="timerWrap">
+        <div class="timer-label">⏱ Đồng hồ đếm ngược 5 giây</div>
+        <div class="timer-num" id="timerNum">5.0s</div>
+        <div class="timer-bar-bg">
+          <div class="timer-bar-fill" id="timerFill"></div>
+        </div>
+      </div>
+
+      <div id="feedbackBox" class="feedback"></div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="playBtn" onclick="playCurrentPrompt()">🔊 Bắt đầu / Đọc câu</button>
+        <button class="btn btn-next" id="nextSetBtn" style="display:none;" onclick="nextRound()">Lượt mới (+10đ) →</button>
+      </div>
+
+      <div class="fallback-box">
+        <input type="text" id="manualInput" placeholder="Gõ câu tiếng Anh để kiểm tra nhanh..." />
+        <button onclick="checkManual()">Kiểm tra</button>
+      </div>
+
+      <p class="hint-note">
+        Quy tắc: Nút "Bắt đầu / Đọc câu" chỉ nhấn lần đầu của mỗi bộ. Khi trả lời đúng, Máy sẽ tự động đọc câu tiếp theo. Chỉ khi bạn trả lời sai (hoặc hết 5s) nút mới mở lại để bạn nghe lại câu đó.
+      </p>
     </div>
   </div>
 
   <script>
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    // Dữ liệu 18 chủ đề giao tiếp — mỗi chủ đề gồm 3 cặp Hỏi & Đáp = 6 câu
+    const SETS = [
+      // 1. Chào hỏi & Làm quen
+      [
+        { role: "Q", en: "Hello, how are you today?", vi: "Xin chào, hôm nay bạn khỏe không?" },
+        { role: "A", en: "I am fine, thank you.", vi: "Tôi khỏe, cảm ơn bạn." },
+        { role: "Q", en: "What is your name?", vi: "Tên của bạn là gì?" },
+        { role: "A", en: "My name is Alex.", vi: "Tên của tôi là Alex." },
+        { role: "Q", en: "Where are you from?", vi: "Bạn đến từ đâu?" },
+        { role: "A", en: "I am from Vietnam.", vi: "Tôi đến từ Việt Nam." }
+      ],
+      // 2. Mua sắm & Giá cả
+      [
+        { role: "Q", en: "How much is this shirt?", vi: "Cái áo sơ mi này giá bao nhiêu?" },
+        { role: "A", en: "It is twenty dollars.", vi: "Nó có giá hai mươi đô la." },
+        { role: "Q", en: "Do you have a smaller size?", vi: "Bạn có cỡ nhỏ hơn không?" },
+        { role: "A", en: "Yes, we have size medium.", vi: "Có, chúng tôi có cỡ vừa." },
+        { role: "Q", en: "Can I pay by card?", vi: "Tôi có thể thanh toán bằng thẻ không?" },
+        { role: "A", en: "Yes, you can pay here.", vi: "Vâng, bạn có thể thanh toán ở đây." }
+      ],
+      // 3. Hỏi đường & Di chuyển
+      [
+        { role: "Q", en: "Excuse me, where is the bank?", vi: "Xin lỗi, ngân hàng ở đâu vậy?" },
+        { role: "A", en: "It is next to the hotel.", vi: "Nó ở ngay cạnh khách sạn." },
+        { role: "Q", en: "How far is the train station?", vi: "Ga tàu lửa cách đây bao xa?" },
+        { role: "A", en: "It is about ten minutes on foot.", vi: "Khoảng mười phút đi bộ." },
+        { role: "Q", en: "Should I turn left here?", vi: "Tôi có nên rẽ trái ở đây không?" },
+        { role: "A", en: "No, please go straight ahead.", vi: "Không, vui lòng đi thẳng phía trước." }
+      ],
+      // 4. Nhà hàng & Gọi món
+      [
+        { role: "Q", en: "May I see the menu, please?", vi: "Cho tôi xem thực đơn được không?" },
+        { role: "A", en: "Here you are, take your time.", vi: "Của bạn đây, bạn cứ xem từ từ." },
+        { role: "Q", en: "Are you ready to order?", vi: "Bạn đã sẵn sàng gọi món chưa?" },
+        { role: "A", en: "I would like a beef steak.", vi: "Tôi muốn một phần bít tết bò." },
+        { role: "Q", en: "Could we have the bill, please?", vi: "Cho chúng tôi xin hóa đơn được không?" },
+        { role: "A", en: "Sure, I will bring it right away.", vi: "Chắc chắn rồi, tôi sẽ mang ra ngay." }
+      ],
+      // 5. Du lịch & Sân bay
+      [
+        { role: "Q", en: "Where is my boarding gate?", vi: "Cổng lên máy bay của tôi ở đâu?" },
+        { role: "A", en: "It is at gate number five.", vi: "Nó ở cổng số năm." },
+        { role: "Q", en: "What time does the flight leave?", vi: "Chuyến bay khởi hành lúc mấy giờ?" },
+        { role: "A", en: "It leaves at eight thirty.", vi: "Nó khởi hành lúc tám giờ rưỡi." },
+        { role: "Q", en: "Do you have any checked luggage?", vi: "Bạn có hành lý ký gửi nào không?" },
+        { role: "A", en: "Yes, I have one suitcase.", vi: "Có, tôi có một cái vali." }
+      ],
+      // 6. Khách sạn & Đặt phòng
+      [
+        { role: "Q", en: "Do you have a room available?", vi: "Bạn còn phòng trống không?" },
+        { role: "A", en: "Yes, we have a double room.", vi: "Có, chúng tôi còn một phòng đôi." },
+        { role: "Q", en: "Is breakfast included?", vi: "Đã bao gồm bữa sáng chưa?" },
+        { role: "A", en: "Yes, it starts at seven am.", vi: "Có, bữa sáng bắt đầu lúc bảy giờ sáng." },
+        { role: "Q", en: "What is the wifi password?", vi: "Mật khẩu wifi là gì?" },
+        { role: "A", en: "It is written on your key card.", vi: "Nó được ghi trên thẻ phòng của bạn." }
+      ],
+      // 7. Công sở & Phỏng vấn
+      [
+        { role: "Q", en: "What do you do for a living?", vi: "Bạn làm nghề gì?" },
+        { role: "A", en: "I work as a software engineer.", vi: "Tôi làm kỹ sư phần mềm." },
+        { role: "Q", en: "When is the next meeting?", vi: "Cuộc họp tiếp theo khi nào?" },
+        { role: "A", en: "It is at two o'clock today.", vi: "Lúc hai giờ chiều hôm nay." },
+        { role: "Q", en: "Can you send me the report?", vi: "Bạn có thể gửi cho tôi bản báo cáo không?" },
+        { role: "A", en: "I will email it to you soon.", vi: "Tôi sẽ gửi email cho bạn sớm." }
+      ],
+      // 8. Sức khỏe & Phòng khám
+      [
+        { role: "Q", en: "What seems to be the problem?", vi: "Bạn đang gặp vấn đề gì vậy?" },
+        { role: "A", en: "I have a bad headache.", vi: "Tôi bị đau đầu dữ dội." },
+        { role: "Q", en: "How long have you felt this way?", vi: "Bạn cảm thấy như vậy bao lâu rồi?" },
+        { role: "A", en: "Since yesterday morning.", vi: "Từ sáng hôm qua." },
+        { role: "Q", en: "Should I take this medicine daily?", vi: "Tôi có nên uống thuốc này hàng ngày không?" },
+        { role: "A", en: "Yes, twice a day after meals.", vi: "Có, ngày hai lần sau bữa ăn." }
+      ],
+      // 9. Thời tiết & Kế hoạch
+      [
+        { role: "Q", en: "How is the weather today?", vi: "Thời tiết hôm nay thế nào?" },
+        { role: "A", en: "It is sunny and warm.", vi: "Trời nắng và ấm áp." },
+        { role: "Q", en: "Will it rain this afternoon?", vi: "Chiều nay trời có mưa không?" },
+        { role: "A", en: "Maybe, take an umbrella with you.", vi: "Có thể đấy, hãy mang theo ô nhé." },
+        { role: "Q", en: "What are your weekend plans?", vi: "Kế hoạch cuối tuần của bạn là gì?" },
+        { role: "A", en: "I am going to the beach.", vi: "Tôi định đi biển." }
+      ],
+      // 10. Sở thích & Giải trí
+      [
+        { role: "Q", en: "What do you do in your free time?", vi: "Bạn làm gì vào thời gian rảnh?" },
+        { role: "A", en: "I like playing the guitar.", vi: "Tôi thích chơi đàn guitar." },
+        { role: "Q", en: "Do you enjoy watching movies?", vi: "Bạn có thích xem phim không?" },
+        { role: "A", en: "Yes, I love action movies.", vi: "Có, tôi rất thích phim hành động." },
+        { role: "Q", en: "How often do you exercise?", vi: "Bạn có thường xuyên tập thể dục không?" },
+        { role: "A", en: "I jog every morning.", vi: "Tôi chạy bộ mỗi buổi sáng." }
+      ],
+      // 11. Hôn nhân
+      [
+        { role: "Q", en: "Are you married or single?", vi: "Bạn đã kết hôn hay còn độc thân?" },
+        { role: "A", en: "I am happily married.", vi: "Tôi đã kết hôn và rất hạnh phúc." },
+        { role: "Q", en: "When did you get married?", vi: "Bạn kết hôn từ khi nào?" },
+        { role: "A", en: "We got married five years ago.", vi: "Chúng tôi kết hôn cách đây năm năm." },
+        { role: "Q", en: "Where did you meet your spouse?", vi: "Bạn gặp người bạn đời của mình ở đâu?" },
+        { role: "A", en: "We met at university.", vi: "Chúng tôi gặp nhau ở trường đại học." }
+      ],
+      // 12. Con cái
+      [
+        { role: "Q", en: "Do you have any children?", vi: "Bạn có con cái chưa?" },
+        { role: "A", en: "Yes, I have two kids.", vi: "Có, tôi có hai người con." },
+        { role: "Q", en: "How old is your daughter?", vi: "Con gái bạn bao nhiêu tuổi?" },
+        { role: "A", en: "She is seven years old.", vi: "Cháu bảy tuổi." },
+        { role: "Q", en: "What does your son like to do?", vi: "Con trai bạn thích làm gì?" },
+        { role: "A", en: "He loves drawing and reading books.", vi: "Cháu thích vẽ và đọc sách." }
+      ],
+      // 13. Nghề nghiệp
+      [
+        { role: "Q", en: "What is your current job?", vi: "Công việc hiện tại của bạn là gì?" },
+        { role: "A", en: "I am an English teacher.", vi: "Tôi là giáo viên tiếng Anh." },
+        { role: "Q", en: "Do you like your job?", vi: "Bạn có thích công việc của mình không?" },
+        { role: "A", en: "Yes, it is very rewarding.", vi: "Có, nó rất ý nghĩa và bổ ích." },
+        { role: "Q", en: "Where do you work?", vi: "Bạn làm việc ở đâu?" },
+        { role: "A", en: "I work at a company downtown.", vi: "Tôi làm việc tại một công ty ở trung tâm thành phố." }
+      ],
+      // 14. Ăn uống
+      [
+        { role: "Q", en: "What is your favorite food?", vi: "Món ăn yêu thích của bạn là gì?" },
+        { role: "A", en: "I really love Vietnamese pho.", vi: "Tôi rất thích món phở Việt Nam." },
+        { role: "Q", en: "Do you like cooking at home?", vi: "Bạn có thích nấu ăn ở nhà không?" },
+        { role: "A", en: "Yes, I cook dinner every evening.", vi: "Có, tôi nấu bữa tối mỗi tối." },
+        { role: "Q", en: "Would you like coffee or tea?", vi: "Bạn muốn uống cà phê hay trà?" },
+        { role: "A", en: "I would like a cup of iced coffee.", vi: "Tôi muốn một ly cà phê đá." }
+      ],
+      // 15. Thể thao
+      [
+        { role: "Q", en: "What is your favorite sport?", vi: "Môn thể thao yêu thích của bạn là gì?" },
+        { role: "A", en: "My favorite sport is football.", vi: "Môn thể thao yêu thích của tôi là bóng đá." },
+        { role: "Q", en: "How often do you play badminton?", vi: "Bạn có thường xuyên chơi cầu lông không?" },
+        { role: "A", en: "I play it twice a week.", vi: "Tôi chơi hai lần một tuần." },
+        { role: "Q", en: "Can you swim?", vi: "Bạn có biết bơi không?" },
+        { role: "A", en: "Yes, I learned to swim as a child.", vi: "Có, tôi học bơi từ khi còn nhỏ." }
+      ],
+      // 16. Âm nhạc
+      [
+        { role: "Q", en: "What kind of music do you like?", vi: "Bạn thích loại nhạc nào?" },
+        { role: "A", en: "I enjoy listening to classical music.", vi: "Tôi thích nghe nhạc cổ điển." },
+        { role: "Q", en: "Can you play a musical instrument?", vi: "Bạn có biết chơi nhạc cụ nào không?" },
+        { role: "A", en: "Yes, I can play the guitar.", vi: "Có, tôi biết chơi đàn guitar." },
+        { role: "Q", en: "Who is your favorite singer?", vi: "Ca sĩ yêu thích của bạn là ai?" },
+        { role: "A", en: "I really admire Celine Dion.", vi: "Tôi rất ngưỡng mộ Celine Dion." }
+      ],
+      // 17. Thời tiết (Mở rộng)
+      [
+        { role: "Q", en: "What is the weather like in summer?", vi: "Thời tiết mùa hè như thế nào?" },
+        { role: "A", en: "It is usually very hot and humid.", vi: "Trời thường rất nóng và ẩm." },
+        { role: "Q", en: "Do you prefer winter or spring?", vi: "Bạn thích mùa đông hay mùa xuân hơn?" },
+        { role: "A", en: "I prefer spring because it is cool.", vi: "Tôi thích mùa xuân hơn vì trời mát mẻ." },
+        { role: "Q", en: "Is it windy outside right now?", vi: "Bên ngoài bây giờ có gió nhiều không?" },
+        { role: "A", en: "Yes, the wind is quite strong today.", vi: "Có, hôm nay gió khá mạnh." }
+      ],
+      // 18. Quê quán
+      [
+        { role: "Q", en: "Where is your hometown?", vi: "Quê quán của bạn ở đâu?" },
+        { role: "A", en: "My hometown is by the sea.", vi: "Quê tôi ở gần biển." },
+        { role: "Q", en: "What is your hometown famous for?", vi: "Quê bạn nổi tiếng về điều gì?" },
+        { role: "A", en: "It is famous for fresh seafood.", vi: "Nơi đó nổi tiếng về hải sản tươi ngon." },
+        { role: "Q", en: "How often do you visit your hometown?", vi: "Bạn có thường xuyên về thăm quê không?" },
+        { role: "A", en: "I go back during every holiday.", vi: "Tôi đều về quê vào mỗi kỳ nghỉ lễ." }
+      ]
+    ];
 
-    const envBanner = document.getElementById("envBanner");
-    const btnOpenGuide = document.getElementById("btnOpenGuide");
-    const btnCloseGuide = document.getElementById("btnCloseGuide");
-    const guideModal = document.getElementById("guideModal");
+    // Chuỗi nốt nhạc chiến thắng (winNotes)
+    const winNotes = [
+      261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50,
+      261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50,
+      261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50,
+      261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50,
+      261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50
+    ];
 
-    (function checkEnv() {
-      const proto = location.protocol;
-      const hasSR = Boolean(SpeechRecognition);
-          })();
+    let currentMode = 1;
+    let currentSetIdx = 0;
+    let currentIndex = 0; // 0..5
+    let score = 0;
+    let timerId = null;
+    let recognition = null;
+    let isListening = false;
+    let audioCtx = null;
 
-    btnOpenGuide.addEventListener("click", () => guideModal.classList.add("open"));
-    btnCloseGuide.addEventListener("click", () => guideModal.classList.remove("open"));
-    guideModal.addEventListener("click", (e) => {
-      if (e.target === guideModal) guideModal.classList.remove("open");
-    });
+    // Kiểm soát nút Start / Read the sentence
+    // Chỉ cho phép nhấn ở câu đầu tiên (currentIndex === 0) hoặc khi người dùng nói sai / hết giờ
+    let hasStartedSet = false;
+    let lastAttemptWrong = false;
 
-    function normalizeForCompare(s) {
-      return (s || "")
-        .toLowerCase()
-        .replace(/[^\p{L}\p{N}]+/gu, " ")
-        .trim();
-    }
-
-    function hasVietnameseDiacritics(s) {
-      return /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(s || "");
-    }
-
-    function isUntranslatedEcho(outText, sourceText, sourceLang, targetLang) {
-      if (!outText || !outText.trim()) return true;
-      if (sourceLang === targetLang) return false;
-      const normOut = normalizeForCompare(outText);
-      const normSrc = normalizeForCompare(sourceText);
-      if (!normOut) return true;
-      if (targetLang === "vi" && normOut === normSrc && !hasVietnameseDiacritics(outText)) {
-        return true;
-      }
-      return normOut === normSrc;
-    }
-
-    async function fetchJsonWithTimeout(url, options, timeoutMs) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs || 6500);
-      try {
-        const res = await fetch(url, Object.assign({}, options || {}, { signal: controller.signal }));
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return await res.json();
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    async function translateText(text, sourceLang, targetLang) {
-      const cleanText = (text || "").trim();
-      if (!cleanText) return "";
-
-      const candidates = [];
-      const errors = [];
-
-      // 1. MyMemory Translation API
-      try {
-        const urlMM = "https://api.mymemory.translated.net/get?q="
-          + encodeURIComponent(cleanText)
-          + "&langpair=" + encodeURIComponent(sourceLang + "|" + targetLang);
-        const dataMM = await fetchJsonWithTimeout(urlMM, null, 6500);
-        const outMM = dataMM && dataMM.responseData && dataMM.responseData.translatedText
-          ? dataMM.responseData.translatedText.trim()
-          : "";
-        if (outMM) {
-          if (!isUntranslatedEcho(outMM, cleanText, sourceLang, targetLang)) {
-            return { text: outMM, via: "MyMemory" };
-          }
-          candidates.push({ text: outMM, via: "MyMemory(echo)" });
-        }
-      } catch (e) {
-        errors.push("MyMemory: " + (e.message || e));
-      }
-
-      // 2. Google Translate public endpoint (client=gtx)
-      try {
-        const urlGtx = "https://translate.googleapis.com/translate_a/single?client=gtx&sl="
-          + encodeURIComponent(sourceLang)
-          + "&tl=" + encodeURIComponent(targetLang)
-          + "&dt=t&q=" + encodeURIComponent(cleanText);
-        const dataGtx = await fetchJsonWithTimeout(urlGtx, null, 6500);
-        if (Array.isArray(dataGtx) && Array.isArray(dataGtx[0])) {
-          const outGtx = dataGtx[0].map(part => part && part[0] ? part[0] : "").join("").trim();
-          if (outGtx) {
-            if (!isUntranslatedEcho(outGtx, cleanText, sourceLang, targetLang)) {
-              return { text: outGtx, via: "GoogleGTX" };
-            }
-            candidates.push({ text: outGtx, via: "GoogleGTX(echo)" });
-          }
-        }
-      } catch (e) {
-        errors.push("GoogleGTX: " + (e.message || e));
-      }
-
-      // 3. Google Translate endpoint (client=dict-chrome-ex)
-      try {
-        const urlC5 = "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl="
-          + encodeURIComponent(sourceLang)
-          + "&tl=" + encodeURIComponent(targetLang)
-          + "&q=" + encodeURIComponent(cleanText);
-        const dataC5 = await fetchJsonWithTimeout(urlC5, null, 6500);
-        let outC5 = "";
-        if (Array.isArray(dataC5) && typeof dataC5[0] === "string") {
-          outC5 = dataC5[0].trim();
-        } else if (Array.isArray(dataC5) && Array.isArray(dataC5[0]) && typeof dataC5[0][0] === "string") {
-          outC5 = dataC5[0][0].trim();
-        }
-        if (outC5) {
-          if (!isUntranslatedEcho(outC5, cleanText, sourceLang, targetLang)) {
-            return { text: outC5, via: "GoogleC5" };
-          }
-          candidates.push({ text: outC5, via: "GoogleC5(echo)" });
-        }
-      } catch (e) {
-        errors.push("GoogleC5: " + (e.message || e));
-      }
-
-      // 4. Lingva Translate public API fallback
-      try {
-        const urlLingva = "https://lingva.ml/api/v1/"
-          + encodeURIComponent(sourceLang) + "/"
-          + encodeURIComponent(targetLang) + "/"
-          + encodeURIComponent(cleanText);
-        const dataLingva = await fetchJsonWithTimeout(urlLingva, null, 6500);
-        const outLingva = dataLingva && typeof dataLingva.translation === "string"
-          ? dataLingva.translation.trim()
-          : "";
-        if (outLingva) {
-          if (!isUntranslatedEcho(outLingva, cleanText, sourceLang, targetLang)) {
-            return { text: outLingva, via: "Lingva" };
-          }
-          candidates.push({ text: outLingva, via: "Lingva(echo)" });
-        }
-      } catch (e) {
-        errors.push("Lingva: " + (e.message || e));
-      }
-
-      if (candidates.length > 0) {
-        return candidates[0];
-      }
-      throw new Error(errors.join(" | ") || "Không kết nối được máy chủ dịch");
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    // ==================== PHẦN 1: NGHE TIẾNG ANH -> CHỮ TIẾNG VIỆT ====================
-    const btnToggleEn = document.getElementById("btnToggleEn");
-    const btnFinishEn = document.getElementById("btnFinishEn");
-    const btnClearEn = document.getElementById("btnClearEn");
-    const btnCopyEnLog = document.getElementById("btnCopyEnLog");
-    const chkContinuousEn = document.getElementById("chkContinuousEn");
-    const statusEn = document.getElementById("statusEn");
-    const liveEnBox = document.getElementById("liveEnBox");
-    const enToViLog = document.getElementById("enToViLog");
-
-    let enRec = null;
-    let isListeningEn = false;
-    let hasEnEntries = false;
-    let enEntries = [];
-    let enTranslateQueue = Promise.resolve();
-    let lastQueuedSentenceKey = "";
-    let lastQueuedAt = 0;
-    let latestInterimEn = "";
-
-    function setEnButtonsListeningState(listening) {
-      btnFinishEn.disabled = !listening;
-      if (listening) {
-        btnToggleEn.classList.add("btn-listening");
-        btnToggleEn.textContent = "⏹ Dừng nghe tiếng Anh";
-      } else {
-        btnToggleEn.classList.remove("btn-listening");
-        btnToggleEn.textContent = "🎧 Bắt đầu nghe tiếng Anh";
-      }
-    }
-
-    function stopEnListener() {
-      isListeningEn = false;
-      setEnButtonsListeningState(false);
-      if (enRec) {
-        try { enRec.abort(); } catch (e) {}
-        enRec = null;
-      }
-    }
-
-    function enqueueTranslatedEnSentence(enSentence) {
-      const sentence = (enSentence || "").replace(/\s+/g, " ").trim();
-      if (!sentence) return;
-
-      const now = Date.now();
-      const normKey = normalizeForCompare(sentence);
-      if (normKey && normKey === lastQueuedSentenceKey && (now - lastQueuedAt) < 2500) {
+    function updatePlayBtnState() {
+      const btn = document.getElementById("playBtn");
+      if (currentIndex >= 6) {
+        btn.disabled = true;
+        btn.textContent = "🔊 Đã hoàn thành bộ";
         return;
       }
-      lastQueuedSentenceKey = normKey;
-      lastQueuedAt = now;
+      if (!hasStartedSet) {
+        btn.disabled = false;
+        btn.textContent = "🔊 Start / Read the sentence";
+      } else if (lastAttemptWrong) {
+        btn.disabled = false;
+        btn.textContent = "🔁 Nghe lại câu này";
+      } else {
+        btn.disabled = true;
+        btn.textContent = "🔊 Máy tự động đọc...";
+      }
+    }
 
-      enTranslateQueue = enTranslateQueue.then(async () => {
-        if (!hasEnEntries) {
-          enToViLog.innerHTML = "";
-          hasEnEntries = true;
-        }
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
 
-        const row = document.createElement("div");
-        row.className = "sentence-pair";
-        row.innerHTML = '<div class="en-line">EN: ' + escapeHtml(sentence) + '</div>'
-                      + '<div class="vi-line">VI: Đang dịch...</div>'
-                      + '<div class="debug-line"></div>';
-        enToViLog.appendChild(row);
-        enToViLog.scrollTop = enToViLog.scrollHeight;
-        statusEn.textContent = "Đang dịch câu tiếng Anh...";
-
-        try {
-          const result = await translateText(sentence, "en", "vi");
-          const viText = (result && result.text) ? result.text.trim() : "[Trống]";
-          const viaInfo = (result && result.via) ? result.via : "";
-          row.querySelector(".vi-line").textContent = "VI: " + viText;
-          const dbg = row.querySelector(".debug-line");
-          if (viaInfo.indexOf("(echo)") !== -1) {
-            dbg.textContent = "Lưu ý: các máy chủ dịch hiện trả về nguyên văn (" + viaInfo + ")";
-          } else {
-            dbg.textContent = "Nguồn dịch: " + viaInfo;
-          }
-          enEntries.push({ en: sentence, vi: viText });
-        } catch (err) {
-          row.querySelector(".vi-line").textContent = "VI: [Lỗi dịch]";
-          row.querySelector(".debug-line").textContent = err.message || String(err);
-        }
-
-        enToViLog.scrollTop = enToViLog.scrollHeight;
-        statusEn.textContent = isListeningEn ? "Đang nghe tiếng Anh..." : "Đã dừng";
+    // Tiếng chuông khi đúng
+    function playBell() {
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime;
+      const freqs = [880, 1318.5];
+      freqs.forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(f, now + i * 0.08);
+        gain.gain.setValueAtTime(0.28, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.6);
       });
     }
 
-    function finishListeningAndTranslate() {
-      const pendingPhrase = (
-        latestInterimEn ||
-        (liveEnBox.textContent && liveEnBox.textContent !== "—" ? liveEnBox.textContent.trim() : "")
-      ).trim();
-      latestInterimEn = "";
-      liveEnBox.textContent = "—";
-      stopEnListener();
-      if (pendingPhrase) {
-        enqueueTranslatedEnSentence(pendingPhrase);
-      } else {
-        statusEn.textContent = "Đã dừng";
-      }
+    // Âm "è" khi sai
+    function playBuzz() {
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.linearRampToValueAtTime(115, now + 0.38);
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.45);
     }
 
-    function startEnListener() {
-      if (!SpeechRecognition) {
-        statusEn.textContent = "Trình duyệt không hỗ trợ nhận diện giọng nói";
+    // Chuỗi nhạc thắng dài ~5 giây bằng winNotes
+    function playWinMusic() {
+      const ctx = getAudioCtx();
+      const noteStep = 0.135;
+      let t = ctx.currentTime + 0.05;
+      winNotes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        const isLast = idx === winNotes.length - 1;
+        const dur = isLast ? 0.55 : 0.16;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.22, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.03);
+        t += noteStep;
+      });
+    }
+
+    function speak(text, lang, onEnd) {
+      if (!("speechSynthesis" in window)) {
+        if (onEnd) onEnd();
         return;
       }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = lang === "vi-VN" ? 1.0 : 0.92;
+      u.onend = () => { if (onEnd) onEnd(); };
+      u.onerror = () => { if (onEnd) onEnd(); };
+      window.speechSynthesis.speak(u);
+    }
 
-      if (isListeningVi) stopViListener();
+    function normalize(str) {
+      return str.toLowerCase()
+        .replace(/[^a-z0-9\s]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
 
-      isListeningEn = true;
-      lastQueuedSentenceKey = "";
-      latestInterimEn = "";
-      setEnButtonsListeningState(true);
-      statusEn.textContent = "Đang nghe tiếng Anh...";
+    function isMatch(spoken, target) {
+      const s = normalize(spoken);
+      const t = normalize(target);
+      if (!s) return false;
+      if (s === t) return true;
+      const tWords = t.split(" ");
+      const sWords = s.split(" ");
+      let hit = 0;
+      tWords.forEach(w => { if (sWords.includes(w)) hit++; });
+      return (hit / tWords.length) >= 0.75;
+    }
 
-      const rec = new SpeechRecognition();
-      enRec = rec;
-      rec.lang = "en-US";
-      rec.interimResults = true;
-      rec.continuous = true;
-      rec.maxAlternatives = 1;
+    function resetTimerUI() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      document.getElementById("timerNum").textContent = "5.0s";
+      document.getElementById("timerFill").style.width = "100%";
+    }
 
-      rec.onresult = (event) => {
-        let interimText = "";
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const transcript = event.results[i][0].transcript;
-          if (event.results[i].isFinal) {
-            const finalSentence = transcript.trim();
-            latestInterimEn = "";
-            if (finalSentence) {
-              enqueueTranslatedEnSentence(finalSentence);
-            }
-          } else {
-            interimText += transcript;
-          }
-        }
-        const trimmedInterim = interimText.trim();
-        if (trimmedInterim) {
-          latestInterimEn = trimmedInterim;
-        }
-        liveEnBox.textContent = trimmedInterim || "—";
-      };
+    function start5sTimer() {
+      resetTimerUI();
+      const num = document.getElementById("timerNum");
+      const fill = document.getElementById("timerFill");
+      let left = 5000;
 
-      rec.onerror = (event) => {
-        const err = event.error || "";
-        if (err === "no-speech" && isListeningEn && chkContinuousEn.checked) {
+      timerId = setInterval(() => {
+        left -= 100;
+        if (left <= 0) {
+          resetTimerUI();
+          num.textContent = "0.0s";
+          fill.style.width = "0%";
+          if (isListening && recognition) recognition.stop();
+          playBuzz();
+          lastAttemptWrong = true;
+          updatePlayBtnState();
+          showFeedback("err", "Hết 5 giây! Nút \"Nghe lại câu này\" đã mở — bạn nhấn để nghe lại nhé.");
           return;
         }
-        statusEn.textContent = "Lỗi micro: " + err;
-        stopEnListener();
-      };
-
-      rec.onend = () => {
-        const leftover = latestInterimEn.trim();
-        latestInterimEn = "";
-        liveEnBox.textContent = "—";
-        if (leftover && !isListeningEn) {
-          enqueueTranslatedEnSentence(leftover);
-        }
-        if (isListeningEn && chkContinuousEn.checked) {
-          try {
-            rec.start();
-          } catch (e) {
-            stopEnListener();
-            statusEn.textContent = "Đã dừng";
-          }
-        } else {
-          stopEnListener();
-          statusEn.textContent = "Đã dừng";
-        }
-      };
-
-      try {
-        rec.start();
-      } catch (e) {
-        stopEnListener();
-        statusEn.textContent = "Không bật được micro: " + e.message;
-      }
+        num.textContent = (left / 1000).toFixed(1) + "s";
+        fill.style.width = (left / 5000 * 100) + "%";
+      }, 100);
     }
 
-    btnToggleEn.addEventListener("click", () => {
-      if (isListeningEn) {
-        finishListeningAndTranslate();
+    function startAutoListening() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return;
+      if (isListening && recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+      recognition = new SpeechRec();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => { isListening = true; };
+      recognition.onend = () => { isListening = false; };
+      recognition.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        evaluateAnswer(transcript);
+      };
+      recognition.onerror = () => { isListening = false; };
+      try { recognition.start(); } catch (e) {}
+    }
+
+    function showFeedback(type, msg) {
+      const box = document.getElementById("feedbackBox");
+      box.className = "feedback " + type;
+      box.textContent = msg;
+    }
+
+    function updateProgress() {
+      const dots = document.querySelectorAll("#progressBar .dot");
+      dots.forEach((d, idx) => {
+        d.className = "dot";
+        if (idx < currentIndex) d.classList.add("done");
+        else if (idx === currentIndex && currentIndex < 6) d.classList.add("current");
+      });
+      document.getElementById("stepBadge").textContent = currentIndex < 6 ? `Câu ${currentIndex + 1} / 6` : "Hoàn thành 6 / 6!";
+    }
+
+    function getStepTarget() {
+      const items = SETS[currentSetIdx];
+      if (currentMode === 1 || currentMode === 2) {
+        return {
+          promptText: currentMode === 1 ? items[currentIndex].en : items[currentIndex].vi,
+          promptLang: currentMode === 1 ? "en-US" : "vi-VN",
+          expectedEn: items[currentIndex].en,
+          viHint: items[currentIndex].vi,
+          roleLabel: items[currentIndex].role === "Q" ? "CÂU HỎI" : "CÂU TRẢ LỜI"
+        };
+      } else if (currentMode === 3) {
+        const pairIdx = Math.floor(currentIndex / 2);
+        const qItem = items[pairIdx * 2];
+        const aItem = items[pairIdx * 2 + 1];
+        return {
+          promptText: qItem.en,
+          promptLang: "en-US",
+          expectedEn: aItem.en,
+          viHint: `Hãy trả lời: "${aItem.vi}"`,
+          roleLabel: "MÁY HỎI → BẠN TRẢ LỜI"
+        };
       } else {
-        startEnListener();
-      }
-    });
-
-    btnFinishEn.addEventListener("click", () => {
-      if (isListeningEn) {
-        finishListeningAndTranslate();
-      }
-    });
-
-    btnClearEn.addEventListener("click", () => {
-      enEntries = [];
-      lastQueuedSentenceKey = "";
-      latestInterimEn = "";
-      hasEnEntries = false;
-      liveEnBox.textContent = "—";
-      enToViLog.innerHTML = '<div style="color: #64748b; font-size: 0.88rem;">Chưa có câu nào. Bấm "Bắt đầu nghe tiếng Anh" để thu từng câu...</div>';
-    });
-
-    btnCopyEnLog.addEventListener("click", () => {
-      if (!enEntries.length) return;
-      const text = enEntries.map(x => "EN: " + x.en + "\nVI: " + x.vi).join("\n\n");
-      navigator.clipboard?.writeText(text);
-      statusEn.textContent = "Đã sao chép!";
-      setTimeout(() => { if (!isListeningEn) statusEn.textContent = "Sẵn sàng"; }, 1500);
-    });
-
-    // ==================== PHẦN 2: VIẾT / ĐỌC ĐOẠN VĂN VIỆT -> CHỮ ANH ====================
-    const viParagraphInput = document.getElementById("viParagraphInput");
-    const btnMicVi = document.getElementById("btnMicVi");
-    const btnTranslateVi = document.getElementById("btnTranslateVi");
-    const btnClearViInput = document.getElementById("btnClearViInput");
-    const btnCopyEnOut = document.getElementById("btnCopyEnOut");
-    const enParagraphOutput = document.getElementById("enParagraphOutput");
-    const statusVi = document.getElementById("statusVi");
-
-    let viRec = null;
-    let isListeningVi = false;
-
-    function stopViListener() {
-      isListeningVi = false;
-      btnMicVi.classList.remove("btn-listening");
-      btnMicVi.textContent = "🎤 Đọc đoạn tiếng Việt";
-      if (viRec) {
-        try { viRec.abort(); } catch (e) {}
-        viRec = null;
+        const pairIdx = Math.floor(currentIndex / 2);
+        const qItem = items[pairIdx * 2];
+        const aItem = items[pairIdx * 2 + 1];
+        return {
+          promptText: qItem.vi,
+          promptLang: "vi-VN",
+          expectedEn: qItem.en,
+          machineReply: aItem.en,
+          viHint: `Bạn hãy hỏi câu tiếng Anh: "${qItem.en}"`,
+          roleLabel: "BẠN HỎI → MÁY TRẢ LỜI"
+        };
       }
     }
 
-    function startViListener() {
-      if (!SpeechRecognition) {
-        statusVi.textContent = "Trình duyệt không hỗ trợ nhận diện giọng nói";
+    function renderStep(autoPlay = false) {
+      resetTimerUI();
+      document.getElementById("nextSetBtn").style.display = "none";
+      document.getElementById("feedbackBox").className = "feedback";
+      updateProgress();
+
+      if (currentIndex >= 6) {
+        score += 10;
+        document.getElementById("scoreDisplay").textContent = score;
+        document.getElementById("roleTag").textContent = "XUẤT SẮC!";
+        document.getElementById("mainText").textContent = "Bạn đã đúng cả 6 câu! (+10 điểm)";
+        document.getElementById("subText").textContent = "Bấm \"Lượt mới\" để tiếp tục luyện tập.";
+        document.getElementById("nextSetBtn").style.display = "inline-flex";
+        updatePlayBtnState();
+        playBell();
+        if (score >= 100) {
+          triggerCelebration();
+        }
         return;
       }
-      if (isListeningEn) stopEnListener();
 
-      isListeningVi = true;
-      btnMicVi.classList.add("btn-listening");
-      btnMicVi.textContent = "⏹ Dừng đọc tiếng Việt";
-      statusVi.textContent = "Đang nghe đoạn tiếng Việt...";
-
-      const rec = new SpeechRecognition();
-      viRec = rec;
-      rec.lang = "vi-VN";
-      rec.interimResults = true;
-      rec.continuous = true;
-      rec.maxAlternatives = 1;
-
-      const baseText = viParagraphInput.value.trim();
-      let accumulatedFinal = "";
-
-      rec.onresult = (event) => {
-        let interim = "";
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const transcript = event.results[i][0].transcript;
-          if (event.results[i].isFinal) {
-            const cleanPart = transcript.trim();
-            if (cleanPart) {
-              accumulatedFinal += (accumulatedFinal ? ". " : "") + cleanPart;
-            }
-          } else {
-            interim += transcript;
-          }
-        }
-        const combinedSpoken = (accumulatedFinal + (interim ? " " + interim.trim() : "")).trim();
-        viParagraphInput.value = baseText
-          ? (baseText + (combinedSpoken ? "\n" + combinedSpoken : ""))
-          : combinedSpoken;
-      };
-
-      rec.onerror = (event) => {
-        if (event.error === "no-speech" && isListeningVi) return;
-        statusVi.textContent = "Lỗi micro: " + (event.error || "");
-        stopViListener();
-      };
-
-      rec.onend = () => {
-        if (isListeningVi) {
-          try {
-            rec.start();
-          } catch (e) {
-            stopViListener();
-            statusVi.textContent = "Đã dừng đọc";
-          }
-        } else {
-          stopViListener();
-          statusVi.textContent = "Đã dừng đọc";
-        }
-      };
-
-      try {
-        rec.start();
-      } catch (e) {
-        stopViListener();
-        statusVi.textContent = "Không bật được micro: " + e.message;
-      }
-    }
-
-    btnMicVi.addEventListener("click", () => {
-      if (isListeningVi) {
-        stopViListener();
-        statusVi.textContent = "Đã dừng đọc";
+      const step = getStepTarget();
+      document.getElementById("roleTag").textContent = step.roleLabel;
+      if (currentMode === 1) {
+        document.getElementById("mainText").textContent = step.promptText;
+        document.getElementById("subText").textContent = step.viHint;
+      } else if (currentMode === 2) {
+        document.getElementById("mainText").textContent = step.promptText;
+        document.getElementById("subText").textContent = "Dịch & đọc bằng tiếng Anh trong vòng 5 giây";
+      } else if (currentMode === 3) {
+        document.getElementById("mainText").textContent = step.promptText;
+        document.getElementById("subText").textContent = step.viHint;
       } else {
-        startViListener();
+        document.getElementById("mainText").textContent = step.viHint;
+        document.getElementById("subText").textContent = "Sau khi bạn hỏi đúng, Máy sẽ trả lời bằng tiếng Anh.";
       }
-    });
 
-    async function runTranslateViParagraph() {
-      if (isListeningVi) stopViListener();
-      const raw = viParagraphInput.value.trim();
-      if (!raw) {
-        statusVi.textContent = "Hãy nhập hoặc đọc đoạn văn tiếng Việt trước";
-        return;
-      }
-      statusVi.textContent = "Đang dịch đoạn văn...";
-      enParagraphOutput.textContent = "Đang dịch...";
-      try {
-        const lines = raw.split(/\n+/);
-        const translatedLines = [];
-        for (const line of lines) {
-          const trimmed = line.trim();
-          if (trimmed) {
-            const res = await translateText(trimmed, "vi", "en");
-            translatedLines.push(res && res.text ? res.text : "");
-          }
-        }
-        enParagraphOutput.textContent = translatedLines.join("\n\n") || "—";
-        statusVi.textContent = "Đã dịch xong";
-      } catch (err) {
-        enParagraphOutput.textContent = "Lỗi dịch: " + err.message;
-        statusVi.textContent = "Dịch thất bại";
+      updatePlayBtnState();
+
+      if (autoPlay) {
+        setTimeout(() => {
+          readCurrentPromptInternal();
+        }, 250);
       }
     }
 
-    btnTranslateVi.addEventListener("click", runTranslateViParagraph);
-    viParagraphInput.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-        runTranslateViParagraph();
+    function readCurrentPromptInternal() {
+      if (currentIndex >= 6) return;
+      const step = getStepTarget();
+      showFeedback("info", "Đang đọc câu...");
+      speak(step.promptText, step.promptLang, () => {
+        showFeedback("info", "Bắt đầu tính 5 giây! Hãy đọc tiếng Anh hoặc gõ câu trả lời ngay.");
+        start5sTimer();
+        startAutoListening();
+      });
+    }
+
+    function playCurrentPrompt() {
+      if (currentIndex >= 6) return;
+      // Chỉ cho phép nhấn nếu chưa bắt đầu bộ HOẶC vừa trả lời sai / hết giờ
+      if (hasStartedSet && !lastAttemptWrong) return;
+      hasStartedSet = true;
+      lastAttemptWrong = false;
+      updatePlayBtnState();
+      readCurrentPromptInternal();
+    }
+
+    function evaluateAnswer(userText) {
+      resetTimerUI();
+      if (isListening && recognition) {
+        try { recognition.stop(); } catch (e) {}
       }
-    });
+      const step = getStepTarget();
+      if (isMatch(userText, step.expectedEn)) {
+        playBell();
+        lastAttemptWrong = false;
+        updatePlayBtnState();
+        showFeedback("ok", `Đúng rồi! Bạn trả lời: "${userText}"`);
 
-    btnClearViInput.addEventListener("click", () => {
-      if (isListeningVi) stopViListener();
-      viParagraphInput.value = "";
-      enParagraphOutput.textContent = "—";
-      statusVi.textContent = "Sẵn sàng";
-    });
+        const advance = () => {
+          currentIndex++;
+          renderStep(true); // Tự động đọc câu tiếp theo
+        };
 
-    btnCopyEnOut.addEventListener("click", () => {
-      const txt = enParagraphOutput.textContent.trim();
-      if (!txt || txt === "—") return;
-      navigator.clipboard?.writeText(txt);
-      statusVi.textContent = "Đã sao chép bản dịch!";
-      setTimeout(() => { statusVi.textContent = "Sẵn sàng"; }, 1500);
-    });
-
-    // ==================== PHẦN 3: DỊCH BẰNG HÌNH ẢNH (CAMERA / ẢNH CHỤP) ====================
-    const btnQuickImgTranslate = document.getElementById("btnQuickImgTranslate");
-    const imageTranslateSection = document.getElementById("imageTranslateSection");
-    const imgDirectionSelect = document.getElementById("imgDirectionSelect");
-    const cameraInput = document.getElementById("cameraInput");
-    const galleryInput = document.getElementById("galleryInput");
-    const btnCaptureCamera = document.getElementById("btnCaptureCamera");
-    const btnPickGallery = document.getElementById("btnPickGallery");
-    const btnReTranslateImg = document.getElementById("btnReTranslateImg");
-    const btnClearImg = document.getElementById("btnClearImg");
-    const imgPreviewBox = document.getElementById("imgPreviewBox");
-    const ocrTextOutput = document.getElementById("ocrTextOutput");
-    const imgTranslatedOutput = document.getElementById("imgTranslatedOutput");
-    const btnCopyOcrText = document.getElementById("btnCopyOcrText");
-    const btnCopyImgTrans = document.getElementById("btnCopyImgTrans");
-    const statusImg = document.getElementById("statusImg");
-    const ocrProgressWrap = document.getElementById("ocrProgressWrap");
-    const ocrProgressBar = document.getElementById("ocrProgressBar");
-
-    let currentImgObjectUrl = null;
-
-    btnQuickImgTranslate.addEventListener("click", () => {
-      imageTranslateSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      cameraInput.value = "";
-      cameraInput.click();
-    });
-
-    btnCaptureCamera.addEventListener("click", () => {
-      cameraInput.value = "";
-      cameraInput.click();
-    });
-
-    btnPickGallery.addEventListener("click", () => {
-      galleryInput.value = "";
-      galleryInput.click();
-    });
-
-    async function translateExtractedImageText() {
-      const rawText = (ocrTextOutput.value || "").trim();
-      if (!rawText) {
-        statusImg.textContent = "Chưa có chữ để dịch";
-        return;
-      }
-
-      const dir = imgDirectionSelect.value;
-      const sourceLang = dir === "vi-en" ? "vi" : "en";
-      const targetLang = dir === "vi-en" ? "en" : "vi";
-
-      imgTranslatedOutput.className = "box " + (targetLang === "en" ? "result-en" : "result-vi");
-      imgTranslatedOutput.textContent = "Đang dịch chữ từ ảnh...";
-      statusImg.textContent = "Đang dịch...";
-
-      try {
-        const lines = rawText.split(/\n+/).map(l => l.trim()).filter(Boolean);
-        const translatedLines = [];
-        for (const line of lines) {
-          const res = await translateText(line, sourceLang, targetLang);
-          translatedLines.push(res && res.text ? res.text : "");
+        if (currentMode === 4 && step.machineReply) {
+          setTimeout(() => {
+            showFeedback("info", `Máy trả lời: "${step.machineReply}"`);
+            speak(step.machineReply, "en-US", () => setTimeout(advance, 600));
+          }, 400);
+        } else {
+          setTimeout(advance, 900);
         }
-        imgTranslatedOutput.textContent = translatedLines.join("\n") || "—";
-        statusImg.textContent = "Đã dịch xong ảnh";
-      } catch (err) {
-        imgTranslatedOutput.textContent = "Lỗi dịch: " + (err.message || err);
-        statusImg.textContent = "Dịch ảnh thất bại";
+      } else {
+        playBuzz();
+        lastAttemptWrong = true;
+        updatePlayBtnState();
+        showFeedback("err", `Chưa đúng! Bạn trả lời: "${userText}". Đáp án cần: "${step.expectedEn}" — Nhấn "Nghe lại câu này" để nghe lại nhé!`);
       }
     }
 
-    async function processImageFile(file) {
-      if (!file) return;
+    function checkManual() {
+      if (currentIndex >= 6) return;
+      const input = document.getElementById("manualInput");
+      const val = input.value.trim();
+      if (!val) return;
+      hasStartedSet = true;
+      evaluateAnswer(val);
+      input.value = "";
+    }
 
-      if (currentImgObjectUrl) {
-        URL.revokeObjectURL(currentImgObjectUrl);
+    function resetSetState() {
+      currentIndex = 0;
+      hasStartedSet = false;
+      lastAttemptWrong = false;
+      renderStep(false);
+    }
+
+    function selectMode(mode, el) {
+      currentMode = mode;
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      resetSetState();
+    }
+
+    function changeSet() {
+      currentSetIdx = parseInt(document.getElementById("setSelect").value, 10);
+      resetSetState();
+    }
+
+    function nextRound() {
+      currentSetIdx = (currentSetIdx + 1) % SETS.length;
+      document.getElementById("setSelect").value = String(currentSetIdx);
+      resetSetState();
+    }
+
+    // --- Pháo hoa LỚN trên màn mờ trong 5 giây + Nhạc thắng + Lời nói chúc mừng tiếng Việt ---
+    let fwAnimId = null;
+    let spawnTimer = null;
+    let particles = [];
+
+    function triggerCelebration() {
+      if (fwAnimId) cancelAnimationFrame(fwAnimId);
+      if (spawnTimer) clearInterval(spawnTimer);
+
+      playWinMusic();
+      setTimeout(() => {
+        speak("Chúc mừng bạn đã xuất sắc đạt một trăm điểm phản xạ tiếng Anh!", "vi-VN");
+      }, 300);
+
+      document.getElementById("celebrationModal").style.display = "flex";
+      const canvas = document.getElementById("fireworksCanvas");
+      canvas.style.display = "block";
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext("2d");
+      particles = [];
+
+      function burst(x, y) {
+        const colors = ["#fde047", "#f43f5e", "#38bdf8", "#4ade80", "#c084fc", "#fb923c", "#ffffff", "#f472b6"];
+        const count = 90;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.5 + Math.random() * 8.5;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            radius: 3 + Math.random() * 3.5,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
       }
-      currentImgObjectUrl = URL.createObjectURL(file);
-      imgPreviewBox.innerHTML = '<img src="' + currentImgObjectUrl + '" alt="Ảnh cần dịch" />';
 
-      ocrTextOutput.value = "";
-      imgTranslatedOutput.textContent = "Đang nhận diện chữ trên ảnh...";
-      statusImg.textContent = "Đang quét chữ (OCR)...";
-      ocrProgressWrap.classList.add("active");
-      ocrProgressBar.style.width = "8%";
+      burst(canvas.width * 0.2, canvas.height * 0.3);
+      burst(canvas.width * 0.8, canvas.height * 0.3);
+      burst(canvas.width * 0.5, canvas.height * 0.22);
+      burst(canvas.width * 0.5, canvas.height * 0.55);
 
-      if (!window.Tesseract) {
-        ocrProgressWrap.classList.remove("active");
-        statusImg.textContent = "Không tải được bộ đọc chữ OCR (cần kết nối mạng)";
-        imgTranslatedOutput.textContent = "Không thể tải thư viện nhận diện chữ từ ảnh.";
-        return;
-      }
-
-      const ocrLang = imgDirectionSelect.value === "vi-en" ? "vie" : "eng";
-
-      try {
-        const result = await Tesseract.recognize(file, ocrLang, {
-          logger: (m) => {
-            if (m && typeof m.progress === "number") {
-              const pct = Math.max(8, Math.min(100, Math.round(m.progress * 100)));
-              ocrProgressBar.style.width = pct + "%";
-              statusImg.textContent = "Đang quét chữ (" + pct + "%)...";
-            }
-          }
-        });
-
-        ocrProgressWrap.classList.remove("active");
-        const extracted = (result && result.data && result.data.text ? result.data.text : "")
-          .replace(/\n{3,}/g, "\n\n")
-          .trim();
-
-        if (!extracted) {
-          statusImg.textContent = "Không tìm thấy chữ rõ nét trong ảnh";
-          imgTranslatedOutput.textContent = "Không đọc được chữ từ ảnh. Hãy chụp gần hơn, đủ sáng và rõ nét.";
+      const startTime = Date.now();
+      spawnTimer = setInterval(() => {
+        if (Date.now() - startTime >= 5000) {
+          clearInterval(spawnTimer);
+          spawnTimer = null;
           return;
         }
+        burst(Math.random() * canvas.width * 0.8 + canvas.width * 0.1, Math.random() * canvas.height * 0.55 + 60);
+        burst(Math.random() * canvas.width * 0.8 + canvas.width * 0.1, Math.random() * canvas.height * 0.55 + 60);
+      }, 420);
 
-        ocrTextOutput.value = extracted;
-        await translateExtractedImageText();
-      } catch (err) {
-        ocrProgressWrap.classList.remove("active");
-        statusImg.textContent = "Lỗi quét ảnh: " + (err.message || err);
-        imgTranslatedOutput.textContent = "Lỗi khi nhận diện chữ từ ảnh.";
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08;
+          p.alpha -= 0.012;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (particles.length > 0 || (Date.now() - startTime < 5200)) {
+          fwAnimId = requestAnimationFrame(loop);
+        }
       }
+      loop();
     }
 
-    cameraInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (file) processImageFile(file);
-    });
-
-    galleryInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (file) processImageFile(file);
-    });
-
-    btnReTranslateImg.addEventListener("click", translateExtractedImageText);
-    imgDirectionSelect.addEventListener("change", () => {
-      if (ocrTextOutput.value.trim()) {
-        translateExtractedImageText();
+    function closeCelebration() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("celebrationModal").style.display = "none";
+      const canvas = document.getElementById("fireworksCanvas");
+      canvas.style.display = "none";
+      if (fwAnimId) {
+        cancelAnimationFrame(fwAnimId);
+        fwAnimId = null;
       }
-    });
-
-    btnClearImg.addEventListener("click", () => {
-      if (currentImgObjectUrl) {
-        URL.revokeObjectURL(currentImgObjectUrl);
-        currentImgObjectUrl = null;
+      if (spawnTimer) {
+        clearInterval(spawnTimer);
+        spawnTimer = null;
       }
-      cameraInput.value = "";
-      galleryInput.value = "";
-      ocrTextOutput.value = "";
-      imgTranslatedOutput.textContent = "—";
-      ocrProgressWrap.classList.remove("active");
-      imgPreviewBox.textContent = "Chưa có ảnh. Trên điện thoại, bấm \"📷 Chụp camera để dịch ngay\" để chụp biển báo, sách, thực đơn...";
-      statusImg.textContent = "Sẵn sàng";
-    });
+      score = 0;
+      document.getElementById("scoreDisplay").textContent = "0";
+      resetSetState();
+    }
 
-    btnCopyOcrText.addEventListener("click", () => {
-      const txt = ocrTextOutput.value.trim();
-      if (!txt) return;
-      navigator.clipboard?.writeText(txt);
-      statusImg.textContent = "Đã sao chép chữ quét!";
-      setTimeout(() => { statusImg.textContent = "Sẵn sàng"; }, 1500);
-    });
-
-    btnCopyImgTrans.addEventListener("click", () => {
-      const txt = imgTranslatedOutput.textContent.trim();
-      if (!txt || txt === "—") return;
-      navigator.clipboard?.writeText(txt);
-      statusImg.textContent = "Đã sao chép bản dịch!";
-      setTimeout(() => { statusImg.textContent = "Sẵn sàng"; }, 1500);
-    });
+    resetSetState();
   </script>
 </body>
 </html>
